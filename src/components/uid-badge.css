@@ -1,0 +1,171 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Shanse · Swiss Industrial UID Badge
+   0px Sharp Geometry · Monospace Tabular Numerals · Vermilion Vanity Accent
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@layer components {
+  .uid-badge {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 22px;
+    min-height: 22px;
+    padding: 0 7px;
+    border: 1px solid var(--line-strong, var(--line, rgba(16, 16, 16, 0.2)));
+    background: var(--bg-elevated, var(--surface, #fff));
+    color: var(--muted, #71716a);
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    flex-shrink: 0;
+    vertical-align: middle;
+    border-radius: var(--radius-badge);
+    transition:
+      border-color 140ms ease,
+      color 140ms ease,
+      background-color 140ms ease;
+  }
+
+  .uid-badge-sm {
+    height: 20px;
+    min-height: 20px;
+    padding: 0 6px;
+    gap: 3px;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+
+  .uid-badge-copy {
+    cursor: pointer;
+  }
+
+  .uid-badge-copy:hover {
+    border-color: var(--ink, #101010);
+    color: var(--ink, #101010);
+  }
+
+  .uid-badge-copy:focus-visible {
+    outline: 2px solid var(--accent, #ff4d00);
+    outline-offset: 2px;
+  }
+
+  .uid-badge-num {
+    color: var(--ink, #101010);
+  }
+
+  /* Vanity / Reserved UID — Swiss Industrial Vermilion Accent */
+  .uid-badge-vanity {
+    border-color: var(--accent, #ff4d00);
+    background: var(--accent-soft, rgba(255, 77, 0, 0.09));
+    color: var(--accent, #ff4d00);
+  }
+
+  .uid-badge-vanity .uid-badge-num {
+    color: var(--accent, #ff4d00);
+  }
+
+  .uid-badge-vanity.uid-badge-copy:hover {
+    background: var(--accent, #ff4d00);
+    border-color: var(--accent, #ff4d00);
+    color: var(--accent-ink, #fff);
+  }
+
+  .uid-badge-vanity.uid-badge-copy:hover .uid-badge-num,
+  .uid-badge-vanity.uid-badge-copy:hover .uid-badge-tag {
+    color: var(--accent-ink, #fff);
+  }
+
+  .uid-badge-vanity.uid-badge-copy:hover .uid-badge-tag {
+    border-left-color: color-mix(in srgb, var(--accent-ink, #fff) 38%, transparent);
+  }
+
+  /* Inverted surface (Passport top strips: Paper in dark mode, Carbon in light mode) */
+  .uid-badge-inverted {
+    border-color: rgba(16, 16, 16, 0.28);
+    background: rgba(16, 16, 16, 0.05);
+    color: var(--invert-ink, #101010);
+  }
+
+  .uid-badge-inverted .uid-badge-num {
+    color: var(--invert-ink, #101010);
+  }
+
+  .uid-badge-inverted.uid-badge-copy:hover {
+    border-color: var(--invert-ink, #101010);
+    color: var(--invert-ink, #101010);
+  }
+
+  .uid-badge-inverted.uid-badge-vanity {
+    border-color: var(--accent, #ff4d00);
+    background: var(--accent-soft, rgba(255, 77, 0, 0.1));
+    color: var(--accent, #ff4d00);
+  }
+
+  .uid-badge-inverted.uid-badge-vanity .uid-badge-num {
+    color: var(--accent, #ff4d00);
+  }
+
+  [data-theme='light'] .uid-badge-inverted {
+    border-color: rgba(252, 252, 250, 0.34);
+    background: rgba(252, 252, 250, 0.08);
+    color: var(--invert-ink, #fcfcfa);
+  }
+
+  [data-theme='light'] .uid-badge-inverted .uid-badge-num {
+    color: var(--invert-ink, #fcfcfa);
+  }
+
+  [data-theme='light'] .uid-badge-inverted.uid-badge-vanity {
+    border-color: var(--accent, #ff4d00);
+    background: color-mix(in srgb, var(--accent, #ff4d00) 18%, transparent);
+    color: var(--accent-bright, #ff6e2e);
+  }
+
+  [data-theme='light'] .uid-badge-inverted.uid-badge-vanity .uid-badge-num {
+    color: var(--accent-bright, #ff6e2e);
+  }
+
+  .uid-badge-inverted.uid-badge-vanity.uid-badge-copy:hover,
+  [data-theme='light'] .uid-badge-inverted.uid-badge-vanity.uid-badge-copy:hover {
+    border-color: var(--accent, #ff4d00);
+    background: var(--accent, #ff4d00);
+    color: var(--accent-ink, #ffffff);
+  }
+
+  .uid-badge-inverted.uid-badge-vanity.uid-badge-copy:hover .uid-badge-num,
+  .uid-badge-inverted.uid-badge-vanity.uid-badge-copy:hover .uid-badge-tag,
+  [data-theme='light'] .uid-badge-inverted.uid-badge-vanity.uid-badge-copy:hover .uid-badge-num,
+  [data-theme='light'] .uid-badge-inverted.uid-badge-vanity.uid-badge-copy:hover .uid-badge-tag {
+    color: var(--accent-ink, #ffffff);
+  }
+
+  .uid-badge-inverted.uid-badge-vanity.uid-badge-copy:hover .uid-badge-tag,
+  [data-theme='light'] .uid-badge-inverted.uid-badge-vanity.uid-badge-copy:hover .uid-badge-tag {
+    border-left-color: color-mix(in srgb, var(--accent-ink, #ffffff) 42%, transparent);
+  }
+
+  .uid-badge-icon {
+    flex-shrink: 0;
+    color: currentColor;
+  }
+
+  .uid-badge-tag {
+    padding-left: 5px;
+    border-left: 1px solid color-mix(in srgb, var(--accent, #ff4d00) 35%, transparent);
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    opacity: 0.92;
+  }
+
+  .uid-badge-sm .uid-badge-tag {
+    padding-left: 4px;
+    font-size: 0.55rem;
+  }
+}

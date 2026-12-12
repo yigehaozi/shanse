@@ -1,0 +1,780 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Shanse · Swiss Industrial Member Attribute & Governance Badge System
+   Strict 0px sharp geometry · Dual Paper/Carbon contrast · Distinct per role
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.rb-tag {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 22px;
+  min-height: 22px;
+  padding: 0 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-badge);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.rb-tag.is-compact {
+  height: 20px;
+  min-height: 20px;
+  padding: 0 6px;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  gap: 3px;
+}
+
+.rb-ico {
+  flex-shrink: 0;
+  display: block;
+}
+
+/* ── 1. Site Founder / Admin (站长): High-authority solid inverted plate + Vermilion crest ── */
+.rb-role-admin {
+  border-color: var(--invert-bg);
+  background: var(--invert-bg);
+  color: var(--invert-ink);
+  letter-spacing: 0.06em;
+}
+
+/* ── 2. Board Lead Mod (总版主): Solid Vermilion signal plate + Carbon keystone ── */
+.rb-role-owner {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  letter-spacing: 0.05em;
+}
+
+/* ── 3. Official Author / Editor (专栏作者): Vermilion left-rail tinted blueprint ── */
+.rb-role-editor {
+  border-color: var(--accent);
+  border-left-width: 3px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding-left: 6px;
+}
+
+/* ── 4. Site Moderator & Circle Moderator (社区管理 / 版主): Precision Cobalt-Steel frame ── */
+.rb-role-moderator,
+.rb-role-circle_mod {
+  border-color: rgba(15, 76, 129, 0.52);
+  border-left-width: 3px;
+  border-left-color: #0f4c81;
+  background: rgba(15, 76, 129, 0.08);
+  color: #0f4c81;
+  padding-left: 6px;
+}
+
+:root .rb-role-moderator,
+:root .rb-role-circle_mod,
+[data-theme='dark'] .rb-role-moderator,
+[data-theme='dark'] .rb-role-circle_mod {
+  border-color: rgba(96, 165, 250, 0.42);
+  border-left-color: #60a5fa;
+  background: rgba(96, 165, 250, 0.14);
+  color: #93c5fd;
+}
+
+[data-theme='light'] .rb-role-moderator,
+[data-theme='light'] .rb-role-circle_mod {
+  border-color: rgba(15, 76, 129, 0.52);
+  border-left-color: #0f4c81;
+  background: rgba(15, 76, 129, 0.08);
+  color: #0f4c81;
+}
+
+/* ── 5. Thread Author / OP (楼主): Crisp left-accent paper/surface frame ── */
+.rb-role-op {
+  border-color: var(--line-strong);
+  border-left-width: 3px;
+  border-left-color: var(--accent);
+  background: var(--surface);
+  color: var(--ink);
+  padding-left: 6px;
+}
+
+/* ── 6. Verified Community Member (社区成员): Calm semantic hairline credential (zero clash with green accepted-answer) ── */
+.rb-role-member {
+  border-color: var(--line-strong);
+  background: var(--bg-elevated);
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.rb-role-member .rb-ico {
+  color: var(--muted);
+}
+
+/* ── 7. Community Visitor (社区访客): Quiet dashed ghost outline ── */
+.rb-role-visitor {
+  border-style: dashed;
+  border-color: var(--line-strong);
+  background: transparent;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* ── Member Governance Status Badges (正常 / 禁言中 / 已封禁) ── */
+.rb-status {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 22px;
+  min-height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-badge);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.rb-status-dot {
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+  background: currentColor;
+}
+
+.rb-status-active {
+  border-color: rgba(74, 222, 128, 0.35);
+  background: rgba(22, 163, 74, 0.1);
+  color: #4ade80;
+}
+
+[data-theme='light'] .rb-status-active {
+  border-color: rgba(22, 163, 74, 0.42);
+  background: rgba(22, 163, 74, 0.08);
+  color: #15803d;
+}
+
+.rb-status-muted {
+  border-color: rgba(251, 191, 36, 0.45);
+  background: rgba(217, 119, 6, 0.14);
+  color: #fbbf24;
+}
+
+[data-theme='light'] .rb-status-muted {
+  border-color: rgba(180, 83, 9, 0.48);
+  background: rgba(217, 119, 6, 0.1);
+  color: #b45309;
+}
+
+.rb-status-banned {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-weight: 700;
+}
+
+/* ── 8. Built-in Community AI Assistant (@ai) Badge, Avatar, Model Chip & Thinking Card ── */
+.rb-role-ai {
+  border-color: var(--accent);
+  border-left-width: 3px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding-left: 6px;
+  letter-spacing: 0.06em;
+}
+
+.ai-avatar-plate {
+  /* Default Swiss Industrial palette (Carbon Ink + Vermilion Prism); overridden per skin in theme-skins.css */
+  --ai-av-bg-top: #161614;
+  --ai-av-bg-bottom: #0c0c0b;
+  --ai-av-grid: rgba(252, 252, 250, 0.08);
+  --ai-av-mountain-back: #262623;
+  --ai-av-mountain-front: #1c1c1a;
+  --ai-av-ridge: #f0f0ea;
+  --ai-av-ridge-glow: #ff7a3d;
+  --ai-av-orbit: rgba(255, 77, 0, 0.58);
+  --ai-av-core-outer: #ff4d00;
+  --ai-av-core-inner: #fcfcfa;
+  --ai-av-glow: rgba(255, 77, 0, 0.44);
+  --ai-av-corner: rgba(252, 252, 250, 0.35);
+  --ai-av-ring-glow: rgba(255, 77, 0, 0.34);
+
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line-strong));
+  border-radius: var(--radius-avatar);
+  background: var(--ai-av-bg-bottom);
+  overflow: hidden;
+  line-height: 0;
+  box-shadow: 0 0 0 0 transparent;
+  transition: border-color 180ms ease, box-shadow 220ms ease, transform 200ms ease;
+}
+
+.ai-avatar-plate.is-animated {
+  animation: ai-av-ring-breathe 4.4s ease-in-out infinite;
+}
+
+.ai-avatar-plate.is-sm {
+  border-radius: var(--radius-avatar-sm);
+}
+
+.ai-avatar-plate.is-xs {
+  border-radius: var(--radius-avatar-xs);
+}
+
+.ai-avatar-plate svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Bespoke Animated Zhishan (@ai) Avatar Motion Layers (60fps GPU-composited) ── */
+.ai-avatar-plate .ai-av-aura {
+  animation: ai-av-aura-breathe 3.6s ease-in-out infinite;
+}
+
+.ai-avatar-plate .ai-av-core {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ai-av-core-float 3.6s ease-in-out infinite;
+}
+
+.ai-avatar-plate .ai-av-core-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ai-av-spark-pulse 2.4s ease-in-out infinite;
+}
+
+.ai-avatar-plate .ai-av-orbit-flow {
+  stroke-dasharray: 22 78;
+  stroke-dashoffset: 0;
+  opacity: 0.72;
+  animation: ai-av-orbit-dash 4.6s linear infinite;
+}
+
+.ai-avatar-plate .ai-av-sat {
+  will-change: transform, opacity;
+  animation: ai-av-orbit-sat 6.4s linear infinite;
+}
+
+.ai-avatar-plate .ai-av-sat.is-b {
+  animation-delay: -3.2s;
+}
+
+.ai-avatar-plate .ai-av-ridge-flow {
+  stroke-dasharray: 26 110;
+  stroke-dashoffset: 32;
+  opacity: 0.92;
+  animation: ai-av-ridge-sweep 5.2s ease-in-out infinite;
+}
+
+.ai-avatar-plate .ai-av-star {
+  animation: ai-av-star-twinkle 3.4s ease-in-out infinite;
+}
+
+.ai-avatar-plate .ai-av-star.is-b {
+  animation-delay: -1.3s;
+  animation-duration: 4.1s;
+}
+
+.ai-avatar-plate .ai-av-star.is-c {
+  animation-delay: -2.4s;
+  animation-duration: 3.8s;
+}
+
+.ai-avatar-plate .ai-av-corners {
+  animation: ai-av-corners-pulse 4.4s ease-in-out infinite;
+}
+
+.ai-avatar-plate .ai-av-sheen {
+  animation: ai-av-sheen-pass 6.8s ease-in-out infinite;
+}
+
+/* Interactive hover boost when user hovers avatar or its parent profile link */
+a:hover > .ai-avatar-plate.is-animated,
+.uc-trigger:hover .ai-avatar-plate.is-animated,
+.ai-avatar-plate.is-animated:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 12px var(--ai-av-ring-glow);
+}
+
+a:hover > .ai-avatar-plate .ai-av-orbit-flow,
+.uc-trigger:hover .ai-avatar-plate .ai-av-orbit-flow,
+.ai-avatar-plate:hover .ai-av-orbit-flow {
+  animation-duration: 2.2s;
+  opacity: 0.96;
+}
+
+a:hover > .ai-avatar-plate .ai-av-sat,
+.uc-trigger:hover .ai-avatar-plate .ai-av-sat,
+.ai-avatar-plate:hover .ai-av-sat {
+  animation-duration: 3.2s;
+}
+
+a:hover > .ai-avatar-plate .ai-av-sat.is-b,
+.uc-trigger:hover .ai-avatar-plate .ai-av-sat.is-b,
+.ai-avatar-plate:hover .ai-av-sat.is-b {
+  animation-delay: -1.6s;
+}
+
+@keyframes ai-av-ring-breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  50% {
+    box-shadow: 0 0 8px var(--ai-av-ring-glow);
+  }
+}
+
+@keyframes ai-av-aura-breathe {
+  0%,
+  100% {
+    opacity: 0.62;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes ai-av-core-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-1.8px);
+  }
+}
+
+@keyframes ai-av-spark-pulse {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.88;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes ai-av-orbit-dash {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes ai-av-orbit-sat {
+  0% {
+    transform: translate(16.5px, 0px) scale(0.96);
+    opacity: 0.85;
+  }
+  6.25% {
+    transform: translate(15.24px, 2.22px) scale(1.06);
+    opacity: 0.94;
+  }
+  12.5% {
+    transform: translate(11.67px, 4.1px) scale(1.14);
+    opacity: 1;
+  }
+  18.75% {
+    transform: translate(6.31px, 5.36px) scale(1.18);
+    opacity: 1;
+  }
+  25% {
+    transform: translate(0px, 5.8px) scale(1.2);
+    opacity: 1;
+  }
+  31.25% {
+    transform: translate(-6.31px, 5.36px) scale(1.18);
+    opacity: 1;
+  }
+  37.5% {
+    transform: translate(-11.67px, 4.1px) scale(1.14);
+    opacity: 1;
+  }
+  43.75% {
+    transform: translate(-15.24px, 2.22px) scale(1.06);
+    opacity: 0.94;
+  }
+  50% {
+    transform: translate(-16.5px, 0px) scale(0.96);
+    opacity: 0.82;
+  }
+  56.25% {
+    transform: translate(-15.24px, -2.22px) scale(0.86);
+    opacity: 0.62;
+  }
+  62.5% {
+    transform: translate(-11.67px, -4.1px) scale(0.76);
+    opacity: 0.45;
+  }
+  68.75% {
+    transform: translate(-6.31px, -5.36px) scale(0.7);
+    opacity: 0.34;
+  }
+  75% {
+    transform: translate(0px, -5.8px) scale(0.68);
+    opacity: 0.3;
+  }
+  81.25% {
+    transform: translate(6.31px, -5.36px) scale(0.7);
+    opacity: 0.34;
+  }
+  87.5% {
+    transform: translate(11.67px, -4.1px) scale(0.76);
+    opacity: 0.45;
+  }
+  93.75% {
+    transform: translate(15.24px, -2.22px) scale(0.86);
+    opacity: 0.62;
+  }
+  100% {
+    transform: translate(16.5px, 0px) scale(0.96);
+    opacity: 0.85;
+  }
+}
+
+@keyframes ai-av-ridge-sweep {
+  0%,
+  12% {
+    stroke-dashoffset: 32;
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.95;
+  }
+  68% {
+    stroke-dashoffset: -104;
+    opacity: 0.9;
+  }
+  78%,
+  100% {
+    stroke-dashoffset: -104;
+    opacity: 0;
+  }
+}
+
+@keyframes ai-av-star-twinkle {
+  0%,
+  100% {
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+@keyframes ai-av-corners-pulse {
+  0%,
+  100% {
+    opacity: 0.62;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes ai-av-sheen-pass {
+  0%,
+  66% {
+    transform: translateX(-76px);
+    opacity: 0;
+  }
+  76% {
+    opacity: 1;
+  }
+  92% {
+    transform: translateX(76px);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(76px);
+    opacity: 0;
+  }
+}
+
+.ai-model-chip {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  min-height: 20px;
+  max-width: 180px;
+  padding: 0 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-badge);
+  background: var(--bg-elevated);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.ai-quick-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-color: color-mix(in srgb, var(--accent) 44%, var(--line-strong));
+  color: var(--accent);
+}
+
+.ai-quick-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ── AI Thinking Placeholder Card (Circle / Comment / Guestbook) ── */
+.ai-thinking-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--line));
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+  color: var(--ink);
+}
+
+.ai-thinking-card.is-comment {
+  margin-top: 10px;
+  padding: 12px 14px;
+}
+
+.ai-thinking-card.is-guestbook {
+  margin-top: 6px;
+  padding: 10px 12px;
+  gap: 8px;
+  border-radius: var(--radius-control);
+}
+
+.ai-thinking-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 0;
+}
+
+.ai-thinking-card.is-guestbook .ai-avatar-plate {
+  border-radius: var(--radius-avatar-xs);
+}
+
+.ai-thinking-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.ai-thinking-card.is-guestbook .ai-thinking-name {
+  font-size: 12px;
+}
+
+.ai-thinking-body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ai-thinking-body.is-streaming {
+  align-items: flex-start;
+}
+
+.ai-thinking-pulse {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--line));
+  border-radius: var(--radius-badge);
+  background: var(--accent-soft);
+  color: var(--accent);
+  animation: ai-prism-pulse 1.5s ease-in-out infinite;
+}
+
+.ai-thinking-card.is-failed {
+  border-color: color-mix(in srgb, var(--danger) 38%, var(--line));
+  border-left-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 4%, var(--surface));
+}
+
+.ai-thinking-alert-icon {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border: 1px solid color-mix(in srgb, var(--danger) 45%, var(--line));
+  border-radius: var(--radius-badge);
+  background: color-mix(in srgb, var(--danger) 10%, var(--surface));
+  color: var(--danger);
+}
+
+.ai-thinking-dismiss {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-badge);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.ai-thinking-dismiss:hover {
+  color: var(--ink);
+  border-color: var(--ink-soft);
+  background: var(--bg-elevated);
+}
+
+.ai-thinking-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ai-thinking-main {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.ai-thinking-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.ai-stream-preview {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: min(62vh, 560px);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+.ai-stream-caret {
+  display: inline-block;
+  width: 6px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: var(--accent);
+  animation: ai-stream-caret-blink 0.9s steps(2, start) infinite;
+}
+
+@keyframes ai-stream-caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes ai-prism-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-thinking-pulse,
+  .ai-stream-caret,
+  .ai-avatar-plate.is-animated,
+  .ai-avatar-plate .ai-av-aura,
+  .ai-avatar-plate .ai-av-core,
+  .ai-avatar-plate .ai-av-core-spark,
+  .ai-avatar-plate .ai-av-orbit-flow,
+  .ai-avatar-plate .ai-av-sat,
+  .ai-avatar-plate .ai-av-ridge-flow,
+  .ai-avatar-plate .ai-av-star,
+  .ai-avatar-plate .ai-av-corners,
+  .ai-avatar-plate .ai-av-sheen {
+    animation: none !important;
+  }
+
+  .ai-avatar-plate .ai-av-sat.is-a {
+    transform: translate(15.2px, -2.2px);
+    opacity: 1;
+  }
+
+  .ai-avatar-plate .ai-av-sat.is-b {
+    transform: translate(-15.2px, 2.2px);
+    opacity: 0.9;
+  }
+
+  .ai-avatar-plate .ai-av-ridge-flow,
+  .ai-avatar-plate .ai-av-sheen {
+    opacity: 0;
+  }
+}

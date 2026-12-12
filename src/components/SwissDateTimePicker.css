@@ -1,0 +1,407 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Shanse · Swiss Industrial DateTime Picker (Replaces Native datetime-local)
+   0px sharp frame · 36px unified control height · Tabular mono calendar
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@layer components {
+  .sw-dt {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .sw-dt-control {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .sw-dt-trigger {
+    width: 100%;
+    height: 36px;
+    min-height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-control);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+  }
+
+  .sw-dt-trigger:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--bg-elevated);
+  }
+
+  .sw-dt.is-open .sw-dt-trigger,
+  .sw-dt.is-open .sw-dt-trigger:hover:not(:disabled) {
+    border-color: var(--border-frame);
+    background: var(--invert-bg);
+    color: var(--invert-ink);
+  }
+
+  .sw-dt-value {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sw-dt-value.is-placeholder {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    color: var(--faint);
+  }
+
+  .sw-dt.is-open .sw-dt-value.is-placeholder {
+    color: var(--invert-ink);
+    opacity: 0.72;
+  }
+
+  .sw-dt-icon {
+    flex-shrink: 0;
+    opacity: 0.76;
+  }
+
+  .sw-dt.is-open .sw-dt-icon {
+    color: var(--accent);
+    opacity: 1;
+  }
+
+  .sw-dt-clear {
+    width: 32px;
+    height: 36px;
+    flex-shrink: 0;
+    border: 1px solid var(--line-strong);
+    border-left: 0;
+    border-radius: 0 var(--radius-control) var(--radius-control) 0;
+    background: var(--bg-elevated);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  .sw-dt-clear:hover {
+    background: var(--invert-bg);
+    color: var(--invert-ink);
+  }
+
+  .sw-dt-popover {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    padding: 0;
+    z-index: 2147483640;
+    width: 284px;
+    max-width: min(284px, calc(100vw - 16px));
+    border: 2px solid var(--border-frame);
+    border-radius: var(--radius-popover);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-popover);
+    overflow: hidden;
+    animation: swSelectReveal 140ms var(--ease-expo) both;
+  }
+
+  .sw-dt-popover::backdrop {
+    display: none;
+  }
+
+  .sw-dt-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-elevated);
+  }
+
+  .sw-dt-month {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sw-dt-nav {
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  .sw-dt-nav:hover {
+    background: var(--invert-bg);
+    color: var(--invert-ink);
+    border-color: var(--invert-bg);
+  }
+
+  .sw-dt-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    padding: 6px 8px 4px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .sw-dt-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 2px;
+    padding: 6px 8px 8px;
+  }
+
+  .sw-dt-cell {
+    height: 29px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background-color 110ms ease, color 110ms ease, border-color 110ms ease;
+  }
+
+  .sw-dt-cell.is-empty {
+    pointer-events: none;
+    cursor: default;
+  }
+
+  .sw-dt-cell:not(.is-empty):not(.is-selected):hover {
+    background: var(--bg-elevated);
+    border-color: var(--line-strong);
+  }
+
+  .sw-dt-cell.is-today:not(.is-selected) {
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .sw-dt-cell.is-today:not(.is-selected):hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .sw-dt-cell.is-selected,
+  .sw-dt-cell.is-selected:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 700;
+  }
+
+  .sw-dt-time {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-top: 1px solid var(--line);
+    background: var(--bg-elevated);
+  }
+
+  .sw-dt-time-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .sw-dt-spinners {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .sw-dt-spin {
+    display: inline-flex;
+    align-items: stretch;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  .sw-dt-spin button {
+    width: 24px;
+    height: 26px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background-color 110ms ease, color 110ms ease;
+  }
+
+  .sw-dt-spin button:hover {
+    background: var(--invert-bg);
+    color: var(--invert-ink);
+  }
+
+  .sw-dt-spin input {
+    width: 30px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sw-dt-spin input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  .sw-dt-colon {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .sw-dt-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 10px 10px;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .sw-dt-presets {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .sw-dt-presets button {
+    height: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--bg-elevated);
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    cursor: pointer;
+    transition: background-color 110ms ease, color 110ms ease, border-color 110ms ease;
+  }
+
+  .sw-dt-presets button:hover {
+    border-color: var(--invert-bg);
+    background: var(--invert-bg);
+    color: var(--invert-ink);
+  }
+
+  .sw-dt-done-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  .sw-dt-foot-btn {
+    height: 28px;
+    padding: 0 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-control);
+    background: var(--bg-elevated);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .sw-dt-foot-btn:hover {
+    background: var(--invert-bg);
+    border-color: var(--invert-bg);
+    color: var(--invert-ink);
+  }
+
+  .sw-dt-foot-btn.is-primary {
+    border-color: var(--btn-solid-border);
+    background: var(--btn-solid-bg);
+    color: var(--btn-solid-ink);
+  }
+
+  .sw-dt-foot-btn.is-primary:hover {
+    background: var(--invert-bg);
+    border-color: var(--invert-bg);
+    color: var(--invert-ink);
+  }
+
+  @media (pointer: coarse) {
+    .sw-dt-trigger,
+    .sw-dt-clear {
+      min-height: 40px;
+      height: 40px;
+    }
+
+    .sw-dt-nav {
+      width: 34px;
+      height: 34px;
+    }
+
+    .sw-dt-cell {
+      height: 36px;
+    }
+
+    .sw-dt-spin button {
+      width: 32px;
+      height: 34px;
+    }
+
+    .sw-dt-spin input {
+      width: 38px;
+      height: 34px;
+    }
+
+    .sw-dt-presets button,
+    .sw-dt-foot-btn {
+      min-height: 34px;
+      height: auto;
+      padding: 6px 10px;
+    }
+  }
+}

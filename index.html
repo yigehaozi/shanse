@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" media="(prefers-color-scheme: dark)" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2036%2036'%20fill='none'%3E%3Crect%20width='36'%20height='36'%20fill='%23101010'/%3E%3Cpath%20d='M5%2017.5L15%207.5H24.5L14.5%2017.5H5Z'%20fill='%23FCFCFA'/%3E%3Cpath%20d='M11.5%2028.5L21.5%2018.5H31L21%2028.5H11.5Z'%20fill='%23FCFCFA'/%3E%3Cpath%20d='M5%2028.5L11.5%2022V28.5H5Z'%20fill='%23FCFCFA'%20fill-opacity='0.34'/%3E%3Crect%20x='25.5'%20y='7.5'%20width='5.5'%20height='5.5'%20fill='%23FF4D00'/%3E%3C/svg%3E" />
+    <link rel="icon" media="(prefers-color-scheme: light)" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2036%2036'%20fill='none'%3E%3Crect%20width='36'%20height='36'%20fill='%23FCFCFA'/%3E%3Cpath%20d='M5%2017.5L15%207.5H24.5L14.5%2017.5H5Z'%20fill='%23101010'/%3E%3Cpath%20d='M11.5%2028.5L21.5%2018.5H31L21%2028.5H11.5Z'%20fill='%23101010'/%3E%3Cpath%20d='M5%2028.5L11.5%2022V28.5H5Z'%20fill='%23101010'%20fill-opacity='0.34'/%3E%3Crect%20x='25.5'%20y='7.5'%20width='5.5'%20height='5.5'%20fill='%23FF4D00'/%3E%3C/svg%3E" />
+    <link rel="alternate" type="application/rss+xml" title="山色 · Shanse RSS" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="山色论坛 · Shanse Forum RSS" href="/forum/rss.xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="山色" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#101010" />
+    <meta name="wwwss-default-skin" content="swiss" />
+    <meta name="wwwss-ssr-lang" content="" />
+    <style>html[data-foul-guard='1'] #root,html[data-skin-loading='1'] #root{visibility:hidden}html[data-scroll-restore='1'] main{visibility:hidden!important}</style>
+    <noscript><style>html[data-foul-guard='1'] #root,html[data-skin-loading='1'] #root,html[data-scroll-restore='1'] main{visibility:visible!important}</style></noscript>
+    <script>
+      (function () {
+        var SKINS = { swiss: 1, minimal: 1, paper: 1 }
+        var BG = {
+          swiss: { light: '#FCFCFA', dark: '#101010' },
+          minimal: { light: '#F8F9FB', dark: '#0F1115' },
+          paper: { light: '#F6F1E7', dark: '#171411' }
+        }
+        var theme = 'dark'
+        var skin = 'swiss'
+        try {
+          var saved = localStorage.getItem('wwwss-theme')
+          var mode = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : 'auto'
+          theme = mode === 'auto'
+            ? (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+            : mode
+          var savedSkin = localStorage.getItem('wwwss-skin')
+          if (savedSkin && SKINS[savedSkin]) {
+            skin = savedSkin
+          } else {
+            var metaDef = document.querySelector('meta[name="wwwss-default-skin"]')
+            var ssrDef = metaDef ? metaDef.getAttribute('content') : ''
+            var cachedDef = localStorage.getItem('wwwss-default-skin')
+            skin = (ssrDef && SKINS[ssrDef]) ? ssrDef : ((cachedDef && SKINS[cachedDef]) ? cachedDef : 'swiss')
+          }
+        } catch (e) {
+          theme = 'dark'
+          skin = 'swiss'
+        }
+        document.documentElement.dataset.theme = theme
+        document.documentElement.dataset.skin = skin
+        var meta = document.querySelector('meta[name="theme-color"]')
+        if (meta) meta.setAttribute('content', (BG[skin] || BG.swiss)[theme])
+
+        var BCP47 = { en: 'en', zh: 'zh-CN', 'zh-TW': 'zh-TW', ja: 'ja', ko: 'ko', ru: 'ru', fr: 'fr', de: 'de', es: 'es', pt: 'pt' }
+        function resolveLang(tag) {
+          if (!tag || typeof tag !== 'string') return null
+          var norm = tag.trim().toLowerCase().replace(/_/g, '-')
+          if (!norm) return null
+          var parts = norm.split('-')
+          var p = parts[0]
+          if (p === 'zh') {
+            for (var i = 1; i < parts.length; i++) {
+              if (parts[i] === 'hant' || parts[i] === 'tw' || parts[i] === 'hk' || parts[i] === 'mo') return 'zh-TW'
+            }
+            return 'zh'
+          }
+          return BCP47[p] ? p : null
+        }
+        var lang = null
+        try {
+          var savedLang = localStorage.getItem('wwwss-lang')
+          if (savedLang && savedLang !== 'auto') lang = BCP47[savedLang] ? savedLang : resolveLang(savedLang)
+        } catch (e) {}
+        if (!lang) {
+          var list = Array.isArray(navigator.languages) ? navigator.languages.slice() : []
+          if (navigator.language) list.push(navigator.language)
+          for (var j = 0; j < list.length; j++) {
+            var hit = resolveLang(list[j])
+            if (hit) { lang = hit; break }
+          }
+        }
+        lang = lang || 'en'
+        window.__WWWSS_LANG__ = lang
+        document.documentElement.lang = BCP47[lang] || 'en'
+        document.documentElement.dataset.lang = lang
+        if (lang === 'zh' || lang === 'en') {
+          var hd = document.head
+          function addFontLink(id, rel, href, isFont) {
+            if (id && document.getElementById(id)) return
+            var el = document.createElement('link')
+            if (id) el.id = id
+            el.rel = rel
+            el.href = href
+            if (isFont) { el.as = 'font'; el.type = 'font/woff2'; el.crossOrigin = 'anonymous' }
+            hd.appendChild(el)
+          }
+          addFontLink('', 'preload', '/fonts/harmonyos/sans-400-ascii.woff2', true)
+          addFontLink('', 'preload', '/fonts/harmonyos/sans-700-ascii.woff2', true)
+          if (lang === 'zh') {
+            addFontLink('', 'preload', '/fonts/harmonyos/sc-400-00.woff2', true)
+            addFontLink('', 'preload', '/fonts/harmonyos/sc-700-00.woff2', true)
+          }
+          addFontLink('wwwss-font-sans', 'stylesheet', '/fonts/harmonyos/sans.css', false)
+          addFontLink('wwwss-font-sc', 'stylesheet', '/fonts/harmonyos/sc.css', false)
+        }
+        var ssrMeta = document.querySelector('meta[name="wwwss-ssr-lang"]')
+        var ssrLang = ssrMeta ? ssrMeta.getAttribute('content') : ''
+        var pathname = window.location.pathname || '/'
+        var isHome = pathname === '/' || pathname === ''
+        if (ssrLang && (!isHome || ssrLang !== lang)) {
+          document.documentElement.setAttribute('data-foul-guard', '1')
+          window.setTimeout(function () {
+            document.documentElement.removeAttribute('data-foul-guard')
+          }, 1500)
+        }
+        try {
+          var cleanPath = pathname.replace(/\/+$/, '') || '/'
+          var postM = /^\/posts\/([^/]+)$/.exec(cleanPath)
+          var thM = /^\/c\/[^/]+\/t\/([^/]+)$/.exec(cleanPath)
+          var pageM = /^\/pages\/([^/]+)$/.exec(cleanPath)
+          var isAbout = cleanPath === '/about'
+          if (postM || thM || pageM || isAbout) {
+            var rKey = postM
+              ? '/posts/' + decodeURIComponent(postM[1])
+              : thM
+                ? '/c/t/' + decodeURIComponent(thM[1])
+                : pageM
+                  ? '/' + decodeURIComponent(pageM[1])
+                  : '/about'
+            var sKey = postM
+              ? decodeURIComponent(postM[1])
+              : thM
+                ? 'thread:' + decodeURIComponent(thM[1])
+                : ''
+            var navEntries = performance.getEntriesByType ? performance.getEntriesByType('navigation') : null
+            var navType = navEntries && navEntries[0] ? navEntries[0].type : ''
+            var sRaw = sessionStorage.getItem('wwwss-scroll-pos:' + rKey)
+            var sSnap = sRaw ? JSON.parse(sRaw) : null
+            var fresh = Boolean(sSnap && sSnap.t > 0 && Date.now() - sSnap.t < 15000)
+            var canAuto = navType === 'reload' || navType === 'back_forward' || fresh
+            var hasSaved = Boolean(sSnap && (sSnap.y >= 60 || sSnap.ratio >= 0.08))
+            if (!hasSaved && canAuto && sKey) {
+              var lRaw = localStorage.getItem('wwwss-read-pos:' + sKey)
+              var lSnap = lRaw ? JSON.parse(lRaw) : null
+              if (lSnap && (lSnap.y >= 60 || lSnap.ratio >= 0.08)) hasSaved = true
+            }
+            var hasHash = Boolean(window.location.hash && window.location.hash.length > 1)
+            if ((canAuto && hasSaved) || hasHash) {
+              if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+              document.documentElement.setAttribute('data-scroll-restore', '1')
+              window.__WWWSS_SCROLL_SHIELD_T__ = window.setTimeout(function () {
+                document.documentElement.removeAttribute('data-scroll-restore')
+              }, 550)
+            }
+          }
+        } catch (e) {}
+      })()
+    </script>
+    <title>山色 · Shanse</title>
+    <meta name="description" content="山色（Shanse）—— 山色有无中，独立写作、社区论坛、瑞士工业设计系统、稀有双字母域名藏品与全球访客观测站。" />
+    <link rel="canonical" href="https://example.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://example.com/" />
+    <meta property="og:title" content="山色 · Shanse" />
+    <meta property="og:description" content="山色有无中 · 独立写作、社区论坛、瑞士工业设计系统、稀有双字母域名藏品与全球访客观测站。" />
+    <meta property="og:image" content="https://example.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="山色 · Shanse" />
+    <meta name="twitter:description" content="山色有无中 · 独立写作、社区论坛、瑞士工业设计系统、稀有双字母域名藏品与全球访客观测站。" />
+    <meta name="twitter:image" content="https://example.com/og-image.png" />
+    <script type="application/ld+json">
+      { "@context": "https://schema.org", "@type": "WebSite", "name": "山色", "alternateName": ["Shanse"], "url": "https://example.com/",
+        "description": "Shanse — Essays, open community forum, Swiss Industrial design systems, rare doubled-letter domains & global visitor observatory." }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <!-- WWWSS_ANALYTICS_SLOT -->
+  </body>
+</html>

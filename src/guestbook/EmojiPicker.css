@@ -1,0 +1,371 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Shanse · Unified Swiss Vector & Animated Sticker Picker (7 Categories · 240 Items)
+   2 Own Swiss Vector Tabs (Faces / Stamps) + 5 Viral Animated Packs (Capoo / Chiikawa / Maltese / Peach / Shiba · 40 each)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@layer components {
+  .sw-emoji {
+    width: min(388px, calc(100vw - 24px));
+    border: 2px solid var(--border-frame);
+    border-radius: var(--radius-popover);
+    background: var(--surface-solid);
+    color: var(--ink);
+    box-shadow: var(--shadow-popover);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: swSelectReveal 140ms var(--ease-expo) both;
+  }
+
+  .sw-emoji-float {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+    z-index: 2147483645;
+  }
+
+  .sw-emoji-float::backdrop {
+    display: none;
+  }
+
+  .sw-emoji-head {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-elevated);
+  }
+
+  /* 7-category single-row bar: equal height, locked font-weight, controlled horizontal scroll on narrow screens */
+  .sw-emoji-tabs {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid var(--line);
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .sw-emoji-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sw-emoji-tab {
+    position: relative;
+    box-sizing: border-box;
+    flex: 1 0 auto;
+    height: 32px;
+    padding: 0 7px;
+    border: 0;
+    border-right: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 110ms ease, color 110ms ease;
+  }
+
+  .sw-emoji-tab:last-child {
+    border-right: 0;
+  }
+
+  .sw-emoji-tab:not(.is-active):hover {
+    color: var(--ink);
+    background: var(--surface);
+  }
+
+  .sw-emoji-tab.is-active,
+  .sw-emoji-tab.is-active:hover {
+    background: var(--invert-bg);
+    color: var(--invert-ink);
+  }
+
+  .sw-emoji-tab.is-active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .sw-emoji-search-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: var(--surface);
+  }
+
+  .sw-emoji-search {
+    box-sizing: border-box;
+    width: 100%;
+    height: 32px;
+    padding: 0 30px 0 10px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.78rem;
+  }
+
+  .sw-emoji-search:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  .sw-emoji-clear {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 30px;
+    height: 32px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: color 110ms ease;
+  }
+
+  .sw-emoji-clear:hover {
+    color: var(--ink);
+  }
+
+  /* 5-column scrollable grid for Swiss vector emojis; 4-column spacious scrollable grid for 40-pack animated stickers */
+  .sw-emoji-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+    padding: 10px;
+    max-height: 312px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    background: var(--surface);
+  }
+
+  /* 4-column scrollable showcase grid for Animated Sticker Packs (40 items = 10 rows, smooth vertical scroll) */
+  .sw-emoji-grid.is-sticker,
+  .sw-emoji-grid.is-mixed {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .sw-emoji-btn {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--bg-elevated);
+    color: var(--ink);
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 110ms ease, border-color 110ms ease, color 110ms ease, transform 120ms ease;
+  }
+
+  .sw-emoji-btn .sw-emj-svg,
+  .sw-emoji-btn .sw-emj-img {
+    transform-origin: center;
+    transition: transform 180ms var(--ease-spring);
+  }
+
+  .sw-emoji-grid.is-sticker .sw-emoji-btn {
+    height: 72px;
+    padding: 4px;
+  }
+
+  .sw-emoji-grid.is-mixed .sw-emoji-btn {
+    height: 60px;
+    padding: 4px;
+  }
+
+  .sw-emoji-btn:hover,
+  .sw-emoji-btn:focus-visible {
+    z-index: 10;
+    border-color: var(--accent);
+    background: var(--invert-bg);
+    color: var(--invert-ink);
+    outline: none;
+  }
+
+  .sw-emoji-btn:hover .sw-emj-svg,
+  .sw-emoji-btn:focus-visible .sw-emj-svg {
+    transform: scale(1.72);
+  }
+
+  /* Animated stickers keep a bright/soft hover halo and pop up generously in place without tooltip clutter */
+  .sw-emoji-btn.is-sticker:hover,
+  .sw-emoji-btn.is-sticker:focus-visible {
+    z-index: 12;
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  .sw-emoji-btn.is-sticker:hover .sw-emj-img,
+  .sw-emoji-btn.is-sticker:focus-visible .sw-emj-img {
+    transform: scale(1.62);
+  }
+
+  /* Edge-aware zoom anchors so outer-column and first-row stickers expand smoothly without clipping */
+  .sw-emoji-grid.is-sticker .sw-emoji-btn.is-sticker:nth-child(4n + 1) .sw-emj-img {
+    transform-origin: 16% center;
+  }
+
+  .sw-emoji-grid.is-sticker .sw-emoji-btn.is-sticker:nth-child(4n) .sw-emj-img {
+    transform-origin: 84% center;
+  }
+
+  .sw-emoji-grid.is-sticker .sw-emoji-btn.is-sticker:nth-child(-n + 4) .sw-emj-img {
+    transform-origin: center 16%;
+  }
+
+  .sw-emoji-grid.is-sticker .sw-emoji-btn.is-sticker:first-child .sw-emj-img {
+    transform-origin: 16% 16%;
+  }
+
+  .sw-emoji-grid.is-sticker .sw-emoji-btn.is-sticker:nth-child(4) .sw-emj-img {
+    transform-origin: 84% 16%;
+  }
+
+  .sw-emoji-btn:active {
+    transform: translateY(1px);
+  }
+
+  .sw-emoji-live-pip {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 4px;
+    height: 4px;
+    background: var(--accent);
+    border-radius: var(--radius-pill);
+    pointer-events: none;
+  }
+
+  .sw-emoji-empty {
+    grid-column: 1 / -1;
+    padding: 36px 12px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  .sw-emoji-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 36px;
+    padding: 6px 10px;
+    border-top: 1px solid var(--line);
+    background: var(--bg-elevated);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  .sw-emoji-foot-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .sw-emoji-preview {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .sw-emoji-name {
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sw-emoji-live-tag {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    height: 18px;
+    padding: 0 5px;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-badge);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .sw-emoji-code {
+    color: var(--muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  @media (pointer: coarse) {
+    .sw-emoji-tab {
+      height: 34px;
+      padding: 0 8px;
+    }
+
+    .sw-emoji-search,
+    .sw-emoji-clear {
+      height: 34px;
+    }
+
+    .sw-emoji-btn {
+      height: 46px;
+    }
+
+    .sw-emoji-grid.is-sticker .sw-emoji-btn {
+      height: 66px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sw-emoji-btn .sw-emj-svg,
+    .sw-emoji-btn .sw-emj-img {
+      transition: none;
+    }
+  }
+}

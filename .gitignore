@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+
+# Build & SSR temporary outputs
+dist/
+.ssr-temp/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor & OS
+.DS_Store
+.vscode/
+.idea/
+
+# Environment & credentials (keep .env.example tracked)
+.env
+.env.local
+.env.*
+!.env.example
+/.env.guestbook
+/.guestbook-admin.txt
+*.pem
+*.key
+
+# Runtime data & SQLite databases
+/data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.old
+
+# Local tools, agent configs & private plans
+/.agents/
+/.claude/
+/.zcode/
+/.playwright-mcp/
+/.oil-ui/
+/codex_plan/
+/Commonality.md
+/www-ss-preview.png
+__pycache__/
+*.pyc
+*.tsbuildinfo
+
+# Server-specific deployment files
+/deploy/README.md
+/deploy/*.service

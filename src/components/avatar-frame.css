@@ -1,0 +1,1118 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Shanse · Universal Swiss Industrial Avatar Frames (50 Static & Animated)
+   Shared across GuestbookAvatar (all sizes 20px-72px) & FramedAvatar previews
+   0px sharp geometry · GPU-friendly @property conic sweeps · Reduced-motion safe
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@property --af-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes af-spin {
+  from { --af-angle: 0deg; }
+  to { --af-angle: 360deg; }
+}
+
+@keyframes af-spin-rev {
+  from { --af-angle: 360deg; }
+  to { --af-angle: 0deg; }
+}
+
+@keyframes af-pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 1px var(--af-ring, rgba(212, 161, 60, 0.72)), 0 0 4px var(--af-glow, rgba(212, 161, 60, 0.32));
+  }
+  50% {
+    box-shadow: 0 0 0 1px var(--af-ring, rgba(212, 161, 60, 0.95)), 0 0 13px var(--af-glow, rgba(212, 161, 60, 0.78));
+  }
+}
+
+@keyframes af-beacon {
+  0% {
+    box-shadow: 0 0 0 1px var(--af-ring, #ff4500), 0 0 0 0 var(--af-glow, rgba(255, 69, 0, 0.62));
+  }
+  70% {
+    box-shadow: 0 0 0 1px var(--af-ring, #ff4500), 0 0 0 6px rgba(255, 69, 0, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 1px var(--af-ring, #ff4500), 0 0 0 0 rgba(255, 69, 0, 0);
+  }
+}
+
+@keyframes af-corner-spark {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+
+@keyframes af-blink-a {
+  0%, 44%, 100% { opacity: 1; }
+  50%, 94% { opacity: 0.22; }
+}
+
+@keyframes af-blink-b {
+  0%, 44%, 100% { opacity: 0.22; }
+  50%, 94% { opacity: 1; }
+}
+
+@keyframes af-stripe-scroll {
+  from { background-position: 0 0; }
+  to { background-position: 16px 0; }
+}
+
+@keyframes af-scan-y {
+  0% { top: 0%; opacity: 0; }
+  14% { opacity: 0.95; }
+  86% { opacity: 0.95; }
+  100% { top: calc(100% - 2px); opacity: 0; }
+}
+
+@keyframes af-crt-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 1px #d97706, 0 0 5px rgba(245, 158, 11, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 1px #fbbf24, 0 0 11px rgba(245, 158, 11, 0.75);
+  }
+}
+
+/* ── Base Frame Container & Shared Corner Geometry ───────────────────────── */
+.eco-avatar-frame {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  line-height: 0;
+  border-radius: var(--radius-avatar);
+  isolation: isolate;
+}
+
+.eco-avatar-frame > :first-child {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--radius-avatar-inner);
+  overflow: hidden;
+}
+
+.eco-avatar-frame > :first-child > img,
+.eco-avatar-frame > :first-child > svg {
+  border-radius: inherit;
+}
+
+.eco-avatar-frame .eco-af-tl,
+.eco-avatar-frame .eco-af-tr,
+.eco-avatar-frame .eco-af-bl,
+.eco-avatar-frame .eco-af-br {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.eco-avatar-frame .eco-af-tl { border-top-left-radius: var(--radius-avatar); }
+.eco-avatar-frame .eco-af-tr { border-top-right-radius: var(--radius-avatar); }
+.eco-avatar-frame .eco-af-bl { border-bottom-left-radius: var(--radius-avatar); }
+.eco-avatar-frame .eco-af-br { border-bottom-right-radius: var(--radius-avatar); }
+
+.eco-avatar-frame.is-sm {
+  padding: 2px;
+  border-radius: var(--radius-avatar-sm);
+}
+
+.eco-avatar-frame.is-sm > :first-child {
+  border-radius: var(--radius-avatar-sm-inner);
+}
+
+.eco-avatar-frame.is-sm .eco-af-tl { border-top-left-radius: var(--radius-avatar-sm); }
+.eco-avatar-frame.is-sm .eco-af-tr { border-top-right-radius: var(--radius-avatar-sm); }
+.eco-avatar-frame.is-sm .eco-af-bl { border-bottom-left-radius: var(--radius-avatar-sm); }
+.eco-avatar-frame.is-sm .eco-af-br { border-bottom-right-radius: var(--radius-avatar-sm); }
+
+.eco-avatar-frame.is-xs {
+  padding: 1.5px;
+  border-radius: var(--radius-avatar-xs);
+}
+
+.eco-avatar-frame.is-xs > :first-child {
+  border-radius: var(--radius-avatar-xs-inner);
+}
+
+.eco-avatar-frame.is-xs .eco-af-tl { border-top-left-radius: var(--radius-avatar-xs); }
+.eco-avatar-frame.is-xs .eco-af-tr { border-top-right-radius: var(--radius-avatar-xs); }
+.eco-avatar-frame.is-xs .eco-af-bl { border-bottom-left-radius: var(--radius-avatar-xs); }
+.eco-avatar-frame.is-xs .eco-af-br { border-bottom-right-radius: var(--radius-avatar-xs); }
+
+/* Solid-pip frames get clean circular gem beads in rounded themes (0px square rivets in swiss) */
+.eco-avatar-frame.is-frame_sovereign_crown i,
+.eco-avatar-frame.is-frame_obsidian i,
+.eco-avatar-frame.is-frame_titanium_rivet i,
+.eco-avatar-frame.is-frame_bauhaus_tri i,
+.eco-avatar-frame.is-frame_kinetic_scan i,
+.eco-avatar-frame.is-frame_hazard_tape i,
+.eco-avatar-frame.is-frame_celadon_jade i,
+.eco-avatar-frame.is-frame_amber_resin i,
+.eco-avatar-frame.is-frame_bamboo_slat i,
+.eco-avatar-frame.is-frame_frost_crystal i,
+.eco-avatar-frame.is-frame_plum_blossom i,
+.eco-avatar-frame.is-frame_matrix_code i,
+.eco-avatar-frame.is-frame_neon_crimson i,
+.eco-avatar-frame.is-frame_quantum_ring i,
+.eco-avatar-frame.is-frame_warp_beacon i,
+.eco-avatar-frame.is-frame_starlight_weave i,
+.eco-avatar-frame.is-frame_monolith_double i,
+.eco-avatar-frame.is-frame_cobalt_enamel i,
+.eco-avatar-frame.is-frame_rose_quartz i,
+.eco-avatar-frame.is-frame_pixel_arcade i,
+.eco-avatar-frame.is-frame_cipher_matrix i,
+.eco-avatar-frame.is-frame_mines_gold i,
+.eco-avatar-frame.is-frame_domain_ss i,
+.eco-avatar-frame.is-frame_terminal_tty i {
+  border-radius: var(--radius-pill);
+}
+
+/* Helper: standard 4-corner bracket positioning (size overridden per frame) */
+.eco-avatar-frame[class*='is-frame_'] .eco-af-tl { top: -1px; left: -1px; }
+.eco-avatar-frame[class*='is-frame_'] .eco-af-tr { top: -1px; right: -1px; }
+.eco-avatar-frame[class*='is-frame_'] .eco-af-bl { bottom: -1px; left: -1px; }
+.eco-avatar-frame[class*='is-frame_'] .eco-af-br { bottom: -1px; right: -1px; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SERIES 1 · FOUNDING & PRESTIGE (专属与尊耀 · 6 款动态)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. 创世会员 · 鎏金流光 (Founding Member Exclusive Animated 24K Gold Frame) */
+.eco-avatar-frame.is-frame_founding_member {
+  padding: 3.5px;
+  background: conic-gradient(
+    from var(--af-angle),
+    #784d0a 0deg,
+    #d4a024 48deg,
+    #fff3c4 86deg,
+    #ff4500 124deg,
+    #f6c953 168deg,
+    #784d0a 225deg,
+    #e8b83a 280deg,
+    #fff7d6 318deg,
+    #784d0a 360deg
+  );
+  --af-ring: #d4a024;
+  --af-glow: rgba(235, 179, 54, 0.62);
+  animation: af-spin 3.2s linear infinite, af-pulse-glow 2.8s ease-in-out infinite;
+}
+
+.eco-avatar-frame.is-frame_founding_member .eco-af-tl,
+.eco-avatar-frame.is-frame_founding_member .eco-af-tr,
+.eco-avatar-frame.is-frame_founding_member .eco-af-bl,
+.eco-avatar-frame.is-frame_founding_member .eco-af-br {
+  width: 7px;
+  height: 7px;
+  animation: af-corner-spark 2s ease-in-out infinite;
+}
+
+.eco-avatar-frame.is-frame_founding_member .eco-af-tl {
+  top: -2px; left: -2px;
+  border-top: 2px solid #fff2bd;
+  border-left: 2px solid #ff4500;
+}
+.eco-avatar-frame.is-frame_founding_member .eco-af-tr {
+  top: -2px; right: -2px;
+  border-top: 2px solid #ff4500;
+  border-right: 2px solid #fff2bd;
+}
+.eco-avatar-frame.is-frame_founding_member .eco-af-bl {
+  bottom: -2px; left: -2px;
+  border-bottom: 2px solid #ff4500;
+  border-left: 2px solid #fff2bd;
+}
+.eco-avatar-frame.is-frame_founding_member .eco-af-br {
+  bottom: -2px; right: -2px;
+  border-bottom: 2px solid #fff2bd;
+  border-right: 2px solid #ff4500;
+}
+
+.eco-avatar-frame.is-sm.is-frame_founding_member { padding: 2.5px; }
+.eco-avatar-frame.is-sm.is-frame_founding_member i { width: 5px; height: 5px; }
+.eco-avatar-frame.is-xs.is-frame_founding_member { padding: 2px; }
+.eco-avatar-frame.is-xs.is-frame_founding_member i { width: 4px; height: 4px; border-width: 1.5px; }
+
+/* 1b. 初行山色 · 启程青岚 (Onboarding Graduate Exclusive Animated Dawn-Jade & Vermilion Frame) */
+.eco-avatar-frame.is-frame_novice_voyager {
+  padding: 3.5px;
+  background: conic-gradient(
+    from var(--af-angle),
+    #114b3c 0deg,
+    #25a887 58deg,
+    #d7fff2 102deg,
+    #ff5a1f 144deg,
+    #f6c453 186deg,
+    #15614e 238deg,
+    #34cfa5 292deg,
+    #e6fff7 328deg,
+    #114b3c 360deg
+  );
+  --af-ring: #25a887;
+  --af-glow: rgba(37, 168, 135, 0.56);
+  animation: af-spin 3.8s linear infinite, af-pulse-glow 3s ease-in-out infinite;
+}
+
+.eco-avatar-frame.is-frame_novice_voyager .eco-af-tl,
+.eco-avatar-frame.is-frame_novice_voyager .eco-af-tr,
+.eco-avatar-frame.is-frame_novice_voyager .eco-af-bl,
+.eco-avatar-frame.is-frame_novice_voyager .eco-af-br {
+  width: 7px;
+  height: 7px;
+  animation: af-corner-spark 2.2s ease-in-out infinite;
+}
+
+.eco-avatar-frame.is-frame_novice_voyager .eco-af-tl {
+  top: -2px; left: -2px;
+  border-top: 2px solid #b5f8e2;
+  border-left: 2px solid #ff5a1f;
+}
+.eco-avatar-frame.is-frame_novice_voyager .eco-af-tr {
+  top: -2px; right: -2px;
+  border-top: 2px solid #ff5a1f;
+  border-right: 2px solid #b5f8e2;
+}
+.eco-avatar-frame.is-frame_novice_voyager .eco-af-bl {
+  bottom: -2px; left: -2px;
+  border-bottom: 2px solid #ff5a1f;
+  border-left: 2px solid #b5f8e2;
+}
+.eco-avatar-frame.is-frame_novice_voyager .eco-af-br {
+  bottom: -2px; right: -2px;
+  border-bottom: 2px solid #b5f8e2;
+  border-right: 2px solid #ff5a1f;
+}
+
+.eco-avatar-frame.is-sm.is-frame_novice_voyager { padding: 2.5px; }
+.eco-avatar-frame.is-sm.is-frame_novice_voyager i { width: 5px; height: 5px; }
+.eco-avatar-frame.is-xs.is-frame_novice_voyager { padding: 2px; }
+.eco-avatar-frame.is-xs.is-frame_novice_voyager i { width: 4px; height: 4px; border-width: 1.5px; }
+
+/* 2. 山色元老 · 紫金光环 */
+.eco-avatar-frame.is-frame_genesis_aura {
+  padding: 3px;
+  background: conic-gradient(
+    from var(--af-angle),
+    #3b1d7a 0deg,
+    #9333ea 70deg,
+    #f5d061 135deg,
+    #c084fc 210deg,
+    #d97706 290deg,
+    #3b1d7a 360deg
+  );
+  --af-ring: #a855f7;
+  --af-glow: rgba(168, 85, 247, 0.55);
+  animation: af-spin 4s linear infinite, af-pulse-glow 3.2s ease-in-out infinite;
+}
+.eco-avatar-frame.is-frame_genesis_aura .eco-af-tl,
+.eco-avatar-frame.is-frame_genesis_aura .eco-af-tr,
+.eco-avatar-frame.is-frame_genesis_aura .eco-af-bl,
+.eco-avatar-frame.is-frame_genesis_aura .eco-af-br {
+  width: 6px; height: 6px;
+}
+.eco-avatar-frame.is-frame_genesis_aura .eco-af-tl { border-top: 2px solid #fde68a; border-left: 2px solid #fde68a; }
+.eco-avatar-frame.is-frame_genesis_aura .eco-af-tr { border-top: 2px solid #c084fc; border-right: 2px solid #c084fc; }
+.eco-avatar-frame.is-frame_genesis_aura .eco-af-bl { border-bottom: 2px solid #c084fc; border-left: 2px solid #c084fc; }
+.eco-avatar-frame.is-frame_genesis_aura .eco-af-br { border-bottom: 2px solid #fde68a; border-right: 2px solid #fde68a; }
+
+/* 3. 主权御印 · 皇冠金棱 */
+.eco-avatar-frame.is-frame_sovereign_crown {
+  padding: 3px;
+  background: conic-gradient(
+    from var(--af-angle),
+    #92400e 0deg,
+    #f59e0b 65deg,
+    #fef9c3 115deg,
+    #b45309 180deg,
+    #fbbf24 250deg,
+    #fffbeb 300deg,
+    #92400e 360deg
+  );
+  box-shadow: 0 0 0 1px #b45309, 2px 2px 0 rgba(180, 83, 9, 0.45);
+  animation: af-spin 2.8s linear infinite;
+}
+.eco-avatar-frame.is-frame_sovereign_crown .eco-af-tl,
+.eco-avatar-frame.is-frame_sovereign_crown .eco-af-tr,
+.eco-avatar-frame.is-frame_sovereign_crown .eco-af-bl,
+.eco-avatar-frame.is-frame_sovereign_crown .eco-af-br {
+  width: 5px; height: 5px; background: #fef08a; border: 1px solid #92400e;
+}
+
+/* 4. 黑曜脉冲 · 暗金律动 */
+.eco-avatar-frame.is-frame_obsidian_pulse {
+  padding: 3px;
+  background: conic-gradient(
+    from var(--af-angle),
+    #0f1115 0deg,
+    #262930 105deg,
+    #e5b84b 150deg,
+    #0f1115 200deg,
+    #1f232a 290deg,
+    #f3d27a 335deg,
+    #0f1115 360deg
+  );
+  --af-ring: #292d36;
+  --af-glow: rgba(229, 184, 75, 0.52);
+  animation: af-spin 3.8s linear infinite, af-pulse-glow 2.6s ease-in-out infinite;
+}
+.eco-avatar-frame.is-frame_obsidian_pulse .eco-af-tl,
+.eco-avatar-frame.is-frame_obsidian_pulse .eco-af-br {
+  width: 6px; height: 6px;
+}
+.eco-avatar-frame.is-frame_obsidian_pulse .eco-af-tl { border-top: 2px solid #e5b84b; border-left: 2px solid #e5b84b; }
+.eco-avatar-frame.is-frame_obsidian_pulse .eco-af-br { border-bottom: 2px solid #e5b84b; border-right: 2px solid #e5b84b; }
+
+/* 5. 朱砂圣环 · 炽焰流光 */
+.eco-avatar-frame.is-frame_vermilion_halo {
+  padding: 3px;
+  background: conic-gradient(
+    from var(--af-angle),
+    #7c1d07 0deg,
+    #ff4500 75deg,
+    #ffb088 120deg,
+    #cc2900 180deg,
+    #ff5722 255deg,
+    #ffd7c4 310deg,
+    #7c1d07 360deg
+  );
+  --af-ring: #ff4500;
+  --af-glow: rgba(255, 69, 0, 0.62);
+  animation: af-spin 2.4s linear infinite, af-pulse-glow 2.2s ease-in-out infinite;
+}
+.eco-avatar-frame.is-frame_vermilion_halo .eco-af-tl,
+.eco-avatar-frame.is-frame_vermilion_halo .eco-af-tr,
+.eco-avatar-frame.is-frame_vermilion_halo .eco-af-bl,
+.eco-avatar-frame.is-frame_vermilion_halo .eco-af-br {
+  width: 6px; height: 6px;
+}
+.eco-avatar-frame.is-frame_vermilion_halo .eco-af-tl { border-top: 2px solid #fff0e8; border-left: 2px solid #fff0e8; }
+.eco-avatar-frame.is-frame_vermilion_halo .eco-af-tr { border-top: 2px solid #ff4500; border-right: 2px solid #ff4500; }
+.eco-avatar-frame.is-frame_vermilion_halo .eco-af-bl { border-bottom: 2px solid #ff4500; border-left: 2px solid #ff4500; }
+.eco-avatar-frame.is-frame_vermilion_halo .eco-af-br { border-bottom: 2px solid #fff0e8; border-right: 2px solid #fff0e8; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SERIES 2 · SWISS INDUSTRIAL PRECISION (瑞士工业精密 · 10 款)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* 6. 朱砂角标框 (Original Built-in) */
+.eco-avatar-frame.is-frame_vermilion {
+  border: 1px solid color-mix(in srgb, var(--accent) 62%, var(--line-strong));
+  background: color-mix(in srgb, var(--accent) 6%, var(--bg));
+}
+.eco-avatar-frame.is-frame_vermilion .eco-af-tl,
+.eco-avatar-frame.is-frame_vermilion .eco-af-tr,
+.eco-avatar-frame.is-frame_vermilion .eco-af-bl,
+.eco-avatar-frame.is-frame_vermilion .eco-af-br { width: 6px; height: 6px; }
+.eco-avatar-frame.is-frame_vermilion .eco-af-tl { border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+.eco-avatar-frame.is-frame_vermilion .eco-af-tr { border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+.eco-avatar-frame.is-frame_vermilion .eco-af-bl { border-bottom: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+.eco-avatar-frame.is-frame_vermilion .eco-af-br { border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+
+/* 7. 玄墨双轨框 (Original Built-in) */
+.eco-avatar-frame.is-frame_obsidian {
+  border: 2px solid var(--ink);
+  box-shadow: 0 0 0 1px var(--bg), 0 0 0 2px var(--line-strong);
+  background: var(--bg-elevated);
+}
+.eco-avatar-frame.is-frame_obsidian .eco-af-tl,
+.eco-avatar-frame.is-frame_obsidian .eco-af-br { width: 4px; height: 4px; background: var(--ink); }
+.eco-avatar-frame.is-frame_obsidian .eco-af-tl { top: -2px; left: -2px; }
+.eco-avatar-frame.is-frame_obsidian .eco-af-br { bottom: -2px; right: -2px; }
+
+/* 8. 游标刻度框 (Original Built-in) */
+.eco-avatar-frame.is-frame_caliper {
+  border: 1px solid var(--ink);
+  background: repeating-linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--accent) 12%, transparent),
+    color-mix(in srgb, var(--accent) 12%, transparent) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+  box-shadow: 2px 2px 0 var(--accent);
+}
+.eco-avatar-frame.is-frame_caliper .eco-af-tl,
+.eco-avatar-frame.is-frame_caliper .eco-af-tr,
+.eco-avatar-frame.is-frame_caliper .eco-af-bl,
+.eco-avatar-frame.is-frame_caliper .eco-af-br { width: 7px; height: 7px; }
+.eco-avatar-frame.is-frame_caliper .eco-af-tl { top: -2px; left: -2px; border-top: 2px solid var(--ink); border-left: 2px solid var(--ink); }
+.eco-avatar-frame.is-frame_caliper .eco-af-tr { top: -2px; right: -2px; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+.eco-avatar-frame.is-frame_caliper .eco-af-bl { bottom: -2px; left: -2px; border-bottom: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+.eco-avatar-frame.is-frame_caliper .eco-af-br { bottom: -2px; right: -2px; border-bottom: 2px solid var(--ink); border-right: 2px solid var(--ink); }
+
+/* 9. 建筑蓝图 · 制图网格 */
+.eco-avatar-frame.is-frame_blueprint_grid {
+  border: 1px solid #1d4ed8;
+  background: linear-gradient(135deg, rgba(29, 78, 216, 0.22), rgba(56, 189, 248, 0.2));
+  box-shadow: 0 0 0 1px var(--bg), 0 0 0 2px rgba(29, 78, 216, 0.45);
+}
+.eco-avatar-frame.is-frame_blueprint_grid .eco-af-tl,
+.eco-avatar-frame.is-frame_blueprint_grid .eco-af-tr,
+.eco-avatar-frame.is-frame_blueprint_grid .eco-af-bl,
+.eco-avatar-frame.is-frame_blueprint_grid .eco-af-br { width: 6px; height: 6px; }
+.eco-avatar-frame.is-frame_blueprint_grid .eco-af-tl { border-top: 2px solid #2563eb; border-left: 2px solid #2563eb; }
+.eco-avatar-frame.is-frame_blueprint_grid .eco-af-tr { border-top: 2px solid #38bdf8; border-right: 2px solid #38bdf8; }
+.eco-avatar-frame.is-frame_blueprint_grid .eco-af-bl { border-bottom: 2px solid #38bdf8; border-left: 2px solid #38bdf8; }
+.eco-avatar-frame.is-frame_blueprint_grid .eco-af-br { border-bottom: 2px solid #2563eb; border-right: 2px solid #2563eb; }
+
+/* 10. 钛合金铆钉 · 工业重甲 */
+.eco-avatar-frame.is-frame_titanium_rivet {
+  border: 2px solid #64748b;
+  background: linear-gradient(135deg, #cbd5e1 0%, #64748b 52%, #e2e8f0 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), 0 0 0 1px #334155;
+}
+.eco-avatar-frame.is-frame_titanium_rivet .eco-af-tl,
+.eco-avatar-frame.is-frame_titanium_rivet .eco-af-tr,
+.eco-avatar-frame.is-frame_titanium_rivet .eco-af-bl,
+.eco-avatar-frame.is-frame_titanium_rivet .eco-af-br {
+  width: 4px; height: 4px; background: #f8fafc; border: 1px solid #334155;
+}
+
+/* 11. 十字准星 · 精密标尺 */
+.eco-avatar-frame.is-frame_drafting_cross {
+  border: 1px dashed color-mix(in srgb, var(--ink) 70%, transparent);
+  background: var(--bg);
+}
+.eco-avatar-frame.is-frame_drafting_cross .eco-af-tl,
+.eco-avatar-frame.is-frame_drafting_cross .eco-af-tr,
+.eco-avatar-frame.is-frame_drafting_cross .eco-af-bl,
+.eco-avatar-frame.is-frame_drafting_cross .eco-af-br { width: 8px; height: 8px; }
+.eco-avatar-frame.is-frame_drafting_cross .eco-af-tl { top: -2px; left: -2px; border-top: 2px solid var(--ink); border-left: 2px solid var(--ink); }
+.eco-avatar-frame.is-frame_drafting_cross .eco-af-tr { top: -2px; right: -2px; border-top: 2px solid var(--ink); border-right: 2px solid var(--ink); }
+.eco-avatar-frame.is-frame_drafting_cross .eco-af-bl { bottom: -2px; left: -2px; border-bottom: 2px solid var(--ink); border-left: 2px solid var(--ink); }
+.eco-avatar-frame.is-frame_drafting_cross .eco-af-br { bottom: -2px; right: -2px; border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+
+/* 12. 包豪斯三原色 */
+.eco-avatar-frame.is-frame_bauhaus_tri {
+  border: 2px solid var(--ink);
+  background: var(--bg);
+}
+.eco-avatar-frame.is-frame_bauhaus_tri .eco-af-tl { width: 6px; height: 6px; top: -2px; left: -2px; background: #e11d48; }
+.eco-avatar-frame.is-frame_bauhaus_tri .eco-af-tr { width: 6px; height: 6px; top: -2px; right: -2px; background: #eab308; }
+.eco-avatar-frame.is-frame_bauhaus_tri .eco-af-bl { width: 6px; height: 6px; bottom: -2px; left: -2px; background: #2563eb; }
+.eco-avatar-frame.is-frame_bauhaus_tri .eco-af-br { width: 6px; height: 6px; bottom: -2px; right: -2px; background: var(--ink); }
+
+/* 13. 雷达扫描 · 动态光束 (Animated) */
+.eco-avatar-frame.is-frame_radar_sweep {
+  padding: 3px;
+  background: conic-gradient(
+    from var(--af-angle),
+    #064e3b 0deg,
+    #064e3b 255deg,
+    #10b981 315deg,
+    #6ee7b7 355deg,
+    #064e3b 360deg
+  );
+  box-shadow: 0 0 0 1px #059669, 0 0 8px rgba(16, 185, 129, 0.35);
+  animation: af-spin 2.2s linear infinite;
+}
+.eco-avatar-frame.is-frame_radar_sweep .eco-af-tl,
+.eco-avatar-frame.is-frame_radar_sweep .eco-af-tr,
+.eco-avatar-frame.is-frame_radar_sweep .eco-af-bl,
+.eco-avatar-frame.is-frame_radar_sweep .eco-af-br { width: 5px; height: 5px; }
+.eco-avatar-frame.is-frame_radar_sweep .eco-af-tl { border-top: 2px solid #34d399; border-left: 2px solid #34d399; }
+.eco-avatar-frame.is-frame_radar_sweep .eco-af-tr { border-top: 2px solid #34d399; border-right: 2px solid #34d399; }
+.eco-avatar-frame.is-frame_radar_sweep .eco-af-bl { border-bottom: 2px solid #34d399; border-left: 2px solid #34d399; }
+.eco-avatar-frame.is-frame_radar_sweep .eco-af-br { border-bottom: 2px solid #34d399; border-right: 2px solid #34d399; }
+
+/* 14. 激光标尺 · 动态扫描 (Animated) */
+.eco-avatar-frame.is-frame_kinetic_scan {
+  border: 1px solid var(--ink);
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent);
+}
+.eco-avatar-frame.is-frame_kinetic_scan::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  height: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+  z-index: 3;
+  pointer-events: none;
+  animation: af-scan-y 2.4s ease-in-out infinite alternate;
+}
+.eco-avatar-frame.is-frame_kinetic_scan .eco-af-tl,
+.eco-avatar-frame.is-frame_kinetic_scan .eco-af-br { width: 5px; height: 5px; background: var(--accent); }
+
+/* 15. 工业警戒 · 斜纹动轨 (Animated) */
+.eco-avatar-frame.is-frame_hazard_tape {
+  padding: 3.5px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #facc15 0px,
+    #facc15 4px,
+    #18181b 4px,
+    #18181b 8px
+  );
+  background-size: 16px 16px;
+  box-shadow: 0 0 0 1px #18181b;
+  animation: af-stripe-scroll 0.85s linear infinite;
+}
+.eco-avatar-frame.is-frame_hazard_tape .eco-af-tl,
+.eco-avatar-frame.is-frame_hazard_tape .eco-af-tr,
+.eco-avatar-frame.is-frame_hazard_tape .eco-af-bl,
+.eco-avatar-frame.is-frame_hazard_tape .eco-af-br {
+  width: 4px; height: 4px; background: #18181b; border: 1px solid #facc15;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SERIES 3 · SHANSE NATURE & MINERAL (东方山水与矿石 · 10 款)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* 16. 水墨宣纸 · 淡烟叠框 */
+.eco-avatar-frame.is-frame_ink_wash {
+  border: 1px solid #57534e;
+  background: linear-gradient(160deg, #f5f5f4 0%, #d6d3d1 55%, #78716c 100%);
+  box-shadow: 0 0 0 1px var(--bg), 0 0 0 2px rgba(87, 83, 78, 0.38);
+}
+.eco-avatar-frame.is-frame_ink_wash .eco-af-tl { width: 7px; height: 7px; border-top: 2px solid #292524; border-left: 2px solid #292524; }
+.eco-avatar-frame.is-frame_ink_wash .eco-af-br { width: 7px; height: 7px; border-bottom: 2px solid #292524; border-right: 2px solid #292524; }
+
+/* 17. 青瓷冰裂 · 温润玉框 */
+.eco-avatar-frame.is-frame_celadon_jade {
+  border: 2px solid #5e9c8c;
+  background: linear-gradient(135deg, #d1fae5 0%, #6ee7b7 45%, #3f7d6e 100%);
+  box-shadow: 0 0 0 1px rgba(94, 156, 140, 0.4);
+}
+.eco-avatar-frame.is-frame_celadon_jade .eco-af-tl,
+.eco-avatar-frame.is-frame_celadon_jade .eco-af-tr,
+.eco-avatar-frame.is-frame_celadon_jade .eco-af-bl,
+.eco-avatar-frame.is-frame_celadon_jade .eco-af-br { width: 5px; height: 5px; background: #ecfdf5; border: 1px solid #2f6b5d; }
+
+/* 18. 剔红朱漆 · 雕漆方框 */
+.eco-avatar-frame.is-frame_cinnabar_lacquer {
+  border: 2px solid #881313;
+  background: linear-gradient(135deg, #dc2626 0%, #991b1b 60%, #450a0a 100%);
+  box-shadow: 0 0 0 1px #b91c1c, 2px 2px 0 rgba(127, 29, 29, 0.42);
+}
+.eco-avatar-frame.is-frame_cinnabar_lacquer .eco-af-tl,
+.eco-avatar-frame.is-frame_cinnabar_lacquer .eco-af-tr,
+.eco-avatar-frame.is-frame_cinnabar_lacquer .eco-af-bl,
+.eco-avatar-frame.is-frame_cinnabar_lacquer .eco-af-br { width: 6px; height: 6px; }
+.eco-avatar-frame.is-frame_cinnabar_lacquer .eco-af-tl { border-top: 2px solid #fcd34d; border-left: 2px solid #fcd34d; }
+.eco-avatar-frame.is-frame_cinnabar_lacquer .eco-af-tr { border-top: 2px solid #fcd34d; border-right: 2px solid #fcd34d; }
+.eco-avatar-frame.is-frame_cinnabar_lacquer .eco-af-bl { border-bottom: 2px solid #fcd34d; border-left: 2px solid #fcd34d; }
+.eco-avatar-frame.is-frame_cinnabar_lacquer .eco-af-br { border-bottom: 2px solid #fcd34d; border-right: 2px solid #fcd34d; }
+
+/* 19. 琥珀松脂 · 暖光晶框 */
+.eco-avatar-frame.is-frame_amber_resin {
+  border: 2px solid #b45309;
+  background: linear-gradient(135deg, #fde68a 0%, #f59e0b 52%, #78350f 100%);
+  box-shadow: 2px 2px 0 rgba(180, 83, 9, 0.4);
+}
+.eco-avatar-frame.is-frame_amber_resin .eco-af-tl { width: 5px; height: 5px; background: #fffbeb; }
+.eco-avatar-frame.is-frame_amber_resin .eco-af-br { width: 5px; height: 5px; background: #78350f; }
+
+/* 20. 翠竹清韵 · 节节高框 */
+.eco-avatar-frame.is-frame_bamboo_slat {
+  border: 2px solid #15803d;
+  background: repeating-linear-gradient(90deg, #22c55e 0px, #22c55e 6px, #166534 6px, #166534 8px);
+  box-shadow: 0 0 0 1px var(--bg), 0 0 0 2px #15803d;
+}
+.eco-avatar-frame.is-frame_bamboo_slat .eco-af-tl,
+.eco-avatar-frame.is-frame_bamboo_slat .eco-af-br { width: 5px; height: 5px; background: #bbf7d0; border: 1px solid #14532d; }
+
+/* 21. 云岫青岚 · 呼吸雾光 (Animated) */
+.eco-avatar-frame.is-frame_mist_ridge {
+  padding: 3px;
+  background: linear-gradient(135deg, #0f766e 0%, #5eead4 50%, #115e59 100%);
+  --af-ring: #14b8a6;
+  --af-glow: rgba(45, 212, 191, 0.58);
+  animation: af-pulse-glow 3.4s ease-in-out infinite;
+}
+.eco-avatar-frame.is-frame_mist_ridge .eco-af-tl,
+.eco-avatar-frame.is-frame_mist_ridge .eco-af-br { width: 6px; height: 6px; }
+.eco-avatar-frame.is-frame_mist_ridge .eco-af-tl { border-top: 2px solid #ccfbf1; border-left: 2px solid #ccfbf1; }
+.eco-avatar-frame.is-frame_mist_ridge .eco-af-br { border-bottom: 2px solid #ccfbf1; border-right: 2px solid #ccfbf1; }
+
+/* 22. 落日余晖 · 渐变霞光 (Animated) */
+.eco-avatar-frame.is-frame_sunset_peak {
+  padding: 3px;
+  background: conic-gradient(
+    from var(--af-angle),
+    #be123c 0deg,
+    #f97316 95deg,
+    #fde047 165deg,
+    #ea580c 245deg,
+    #881337 315deg,
+    #be123c 360deg
+  );
+  --af-ring: #ea580c;
+  --af-glow: rgba(249, 115, 22, 0.52);
+  animation: af-spin 5.5s linear infinite, af-pulse-glow 3.6s ease-in-out infinite;
+}
+
+/* 23. 寒霜晶棱 · 冰晶闪耀 (Animated) */
+.eco-avatar-frame.is-frame_frost_crystal {
+  padding: 3px;
+  background: conic-gradient(
+    from var(--af-angle),
+    #0284c7 0deg,
+    #bae6fd 80deg,
+    #ffffff 120deg,
+    #38bdf8 200deg,
+    #0369a1 285deg,
+    #e0f2fe 330deg,
+    #0284c7 360deg
+  );
+  --af-ring: #38bdf8;
+  --af-glow: rgba(125, 211, 252, 0.6);
+  animation: af-spin 4.4s linear infinite, af-pulse-glow 3s ease-in-out infinite;
+}
+.eco-avatar-frame.is-frame_frost_crystal .eco-af-tl,
+.eco-avatar-frame.is-frame_frost_crystal .eco-af-tr,
+.eco-avatar-frame.is-frame_frost_crystal .eco-af-bl,
+.eco-avatar-frame.is-frame_frost_crystal .eco-af-br {
+  width: 5px; height: 5px; background: #f0f9ff; border: 1px solid #0284c7;
+}
+
+/* 24. 踏雪寻梅 · 绯红暗纹 */
+.eco-avatar-frame.is-frame_plum_blossom {
+  border: 2px solid #e7e5e4;
+  background: #fafaf9;
+  box-shadow: 0 0 0 1px #a8a29e;
+}
+.eco-avatar-frame.is-frame_plum_blossom .eco-af-tl,
+.eco-avatar-frame.is-frame_plum_blossom .eco-af-tr,
+.eco-avatar-frame.is-frame_plum_blossom .eco-af-bl,
+.eco-avatar-frame.is-frame_plum_blossom .eco-af-br {
+  width: 5px; height: 5px; background: #e11d48;
+}
+
+/* 25. 青铜鎏金 · 古器铭文 */
+.eco-avatar-frame.is-frame_gilded_bronze {
+  border: 2px solid #2d6a5b;
+  background: linear-gradient(135deg, #3b8070 0%, #1f4b40 58%, #b48a34 100%);
+  box-shadow: 0 0 0 1px #9c7426;
+}
+.eco-avatar-frame.is-frame_gilded_bronze .eco-af-tl,
+.eco-avatar-frame.is-frame_gilded_bronze .eco-af-tr,
+.eco-avatar-frame.is-frame_gilded_bronze .eco-af-bl,
+.eco-avatar-frame.is-frame_gilded_bronze .eco-af-br { width: 6px; height: 6px; }
+.eco-avatar-frame.is-frame_gilded_bronze .eco-af-tl { border-top: 2px solid #eab308; border-left: 2px solid #eab308; }
+.eco-avatar-frame.is-frame_gilded_bronze .eco-af-tr { border-top: 2px solid #eab308; border-right: 2px solid #eab308; }
+.eco-avatar-frame.is-frame_gilded_bronze .eco-af-bl { border-bottom: 2px solid #eab308; border-left: 2px solid #eab308; }
+.eco-avatar-frame.is-frame_gilded_bronze .eco-af-br { border-bottom: 2px solid #eab308; border-right: 2px solid #eab308; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SERIES 4 · CYBER & DYNAMIC LIGHT (赛博与霓虹流光 · 10 款全动态)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* 26. 赛博霓虹 · 脉冲青光 */
+.eco-avatar-frame.is-frame_cyber_cyan {
+  padding: 3px;
+  background: linear-gradient(135deg, #06b6d4, #67e8f9, #0891b2);
+  --af-ring: #22d3ee;
+  --af-glow: rgba(34, 211, 238, 0.72);
+  animation: af-pulse-glow 2s ease-in-out infinite;
+}
+.eco-avatar-frame.is-frame_cyber_cyan .eco-af-tl,
+.eco-avatar-frame.is-frame_cyber_cyan .eco-af-br { width: 6px; height: 6px; }
+.eco-avatar-frame.is-frame_cyber_cyan .eco-af-tl { border-top: 2px solid #ecfeff; border-left: 2px solid #ecfeff; }
+.eco-avatar-frame.is-frame_cyber_cyan .eco-af-br { border-bottom: 2px solid #ecfeff; border-right: 2px solid #ecfeff; }
+
+/* 27. 等离子紫 · 炫光流转 */
+.eco-avatar-frame.is-frame_plasma_violet {
+  padding: 3px;
+  background: conic-gradient(
+    from var(--af-angle),
+    #4c1d95 0deg,
+    #a855f7 80deg,
+    #f0abfc 130deg,
+    #db2777 200deg,
+    #7e22ce 285deg,
+    #4c1d95 360deg
+  );
+  --af-ring: #c084fc;
+  --af-glow: rgba(192, 132, 252, 0.62);
+  animation: af-spin 2.6s linear infinite, af-pulse-glow 2.4s ease-in-out infinite;
+}
+
+/* 28. 北极极光 · 动态彩带 */
+.eco-avatar-frame.is-frame_aurora_borealis {
+  padding: 3px;
+  background: conic-gradient(
+    from var(--af-angle),
+    #10b981 0deg,
+    #06b6d4 90deg,
+    #6366f1 180deg,
+    #34d399 270deg,
+    #10b981 360deg
+  );
+  --af-ring: #2dd4bf;
+  --af-glow: rgba(45, 212, 191, 0.52);
+  animation: af-spin 4.2s linear infinite, af-pulse-glow 3.4s ease-in-out infinite;
+}
+
+/* 29. 矩阵代码 · 绿光律动 */
+.eco-avatar-frame.is-frame_matrix_code {
+  padding: 3px;
+  background: conic-gradient(
+    from var(--af-angle),
+    #052e16 0deg,
+    #16a34a 90deg,
+    #86efac 130deg,
+    #052e16 190deg,
+    #22c55e 290deg,
+    #052e16 360deg
+  );
+  --af-ring: #22c55e;
+  --af-glow: rgba(34, 197, 94, 0.65);
+  animation: af-spin 3s linear infinite, af-pulse-glow 1.9s ease-in-out infinite;
+}
+.eco-avatar-frame.is-frame_matrix_code .eco-af-tl,
+.eco-avatar-frame.is-frame_matrix_code .eco-af-tr,
+.eco-avatar-frame.is-frame_matrix_code .eco-af-bl,
+.eco-avatar-frame.is-frame_matrix_code .eco-af-br { width: 4px; height: 4px; background: #4ade80; }
+.eco-avatar-frame.is-frame_matrix_code .eco-af-tl,
+.eco-avatar-frame.is-frame_matrix_code .eco-af-br { animation: af-blink-a 1.4s steps(2) infinite; }
+.eco-avatar-frame.is-frame_matrix_code .eco-af-tr,
+.eco-avatar-frame.is-frame_matrix_code .eco-af-bl { animation: af-blink-b 1.4s steps(2) infinite; }
+
+/* 30. 日冕耀斑 · 炽阳流火 */
+.eco-avatar-frame.is-frame_solar_flare {
+  padding: 3px;
+  background: conic-gradient(
+    from var(--af-angle),
+    #7c2d12 0deg,
+    #f97316 70deg,
+    #fef08a 115deg,
+    #dc2626 185deg,
+    #fb923c 265deg,
+    #fef9c3 315deg,
+    #7c2d12 360deg
+  );
+  --af-ring: #f97316;
+  --af-glow: rgba(251, 146, 60, 0.7);
+  animation: af-spin 2.2s linear infinite, af-pulse-glow 2s ease-in-out infinite;
+}
+
+/* 31. 全息棱镜 · 虹彩流光 */
+.eco-avatar-frame.is-frame_hologram_prism {
+  padding: 3px;
+  background: conic-gradient(
+    from var(--af-angle),
+    #e0f2fe 0deg,
+    #f5d0fe 60deg,
+    #bbf7d0 120deg,
+    #fef08a 180deg,
+    #c7d2fe 240deg,
+    #fbcfe8 300deg,
+    #e0f2fe 360deg
+  );
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.75), 0 0 10px rgba(196, 181, 253, 0.45);
+  animation: af-spin 3.6s linear infinite;
+}
+
+/* 32. 高压电弧 · 蓝白闪耀 */
+.eco-avatar-frame.is-frame_electric_arc {
+  padding: 3px;
+  background: conic-gradient(
+    from var(--af-angle),
+    #1e3a8a 0deg,
+    #3b82f6 50deg,
+    #ffffff 72deg,
+    #1e3a8a 110deg,
+    #1d4ed8 210deg,
+    #93c5fd 245deg,
+    #ffffff 260deg,
+    #1e3a8a 360deg
+  );
+  --af-ring: #60a5fa;
+  --af-glow: rgba(96, 165, 250, 0.75);
+  animation: af-spin 1.6s linear infinite, af-pulse-glow 1.5s ease-in-out infinite;
+}
+
+/* 33. 霓虹绯红 · 赛博朱砂 */
+.eco-avatar-frame.is-frame_neon_crimson {
+  padding: 3px;
+  background: linear-gradient(135deg, #18181b 0%, #f43f5e 48%, #18181b 100%);
+  --af-ring: #fb7185;
+  --af-glow: rgba(244, 63, 94, 0.72);
+  animation: af-pulse-glow 1.9s ease-in-out infinite;
+}
+.eco-avatar-frame.is-frame_neon_crimson .eco-af-tl,
+.eco-avatar-frame.is-frame_neon_crimson .eco-af-tr,
+.eco-avatar-frame.is-frame_neon_crimson .eco-af-bl,
+.eco-avatar-frame.is-frame_neon_crimson .eco-af-br { width: 5px; height: 5px; background: #f43f5e; }
+
+/* 34. 量子轨道 · 双色旋光 */
+.eco-avatar-frame.is-frame_quantum_ring {
+  padding: 3px;
+  background: conic-gradient(
+    from var(--af-angle),
+    #06b6d4 0deg,
+    #0f172a 85deg,
+    #ff4500 180deg,
+    #0f172a 265deg,
+    #06b6d4 360deg
+  );
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.55);
+  animation: af-spin 2.5s linear infinite;
+}
+.eco-avatar-frame.is-frame_quantum_ring .eco-af-tl { width: 5px; height: 5px; background: #22d3ee; }
+.eco-avatar-frame.is-frame_quantum_ring .eco-af-br { width: 5px; height: 5px; background: #ff4500; }
+
+/* 35. 跃迁信标 · 呼吸脉冲 */
+.eco-avatar-frame.is-frame_warp_beacon {
+  padding: 3px;
+  background: linear-gradient(135deg, #ff4500, #fb923c);
+  --af-ring: #ff4500;
+  --af-glow: rgba(255, 69, 0, 0.65);
+  animation: af-beacon 2.2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+.eco-avatar-frame.is-frame_warp_beacon .eco-af-tl,
+.eco-avatar-frame.is-frame_warp_beacon .eco-af-tr,
+.eco-avatar-frame.is-frame_warp_beacon .eco-af-bl,
+.eco-avatar-frame.is-frame_warp_beacon .eco-af-br { width: 5px; height: 5px; background: #ffffff; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SERIES 5 · CELESTIAL & MINIMAL GEOMETRY (星辰与极简几何 · 8 款)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* 36. 星河织锦 · 深空微闪 (Animated) */
+.eco-avatar-frame.is-frame_starlight_weave {
+  padding: 3px;
+  background: conic-gradient(
+    from var(--af-angle),
+    #0f172a 0deg,
+    #312e81 95deg,
+    #e0e7ff 135deg,
+    #1e1b4b 200deg,
+    #6366f1 290deg,
+    #ffffff 325deg,
+    #0f172a 360deg
+  );
+  box-shadow: 0 0 0 1px #4338ca;
+  animation: af-spin 5.8s linear infinite;
+}
+.eco-avatar-frame.is-frame_starlight_weave .eco-af-tl,
+.eco-avatar-frame.is-frame_starlight_weave .eco-af-tr,
+.eco-avatar-frame.is-frame_starlight_weave .eco-af-bl,
+.eco-avatar-frame.is-frame_starlight_weave .eco-af-br {
+  width: 4px; height: 4px; background: #e0e7ff;
+  animation: af-corner-spark 2.2s ease-in-out infinite;
+}
+
+/* 37. 日蚀金环 · 暗月金边 (Animated) */
+.eco-avatar-frame.is-frame_eclipse_ring {
+  padding: 3px;
+  background: conic-gradient(
+    from var(--af-angle),
+    #09090b 0deg,
+    #09090b 195deg,
+    #d97706 250deg,
+    #fef08a 295deg,
+    #f59e0b 330deg,
+    #09090b 360deg
+  );
+  --af-ring: #27272a;
+  --af-glow: rgba(251, 191, 36, 0.52);
+  animation: af-spin-rev 3.4s linear infinite, af-pulse-glow 3s ease-in-out infinite;
+}
+
+/* 38. 月华纯银 · 冰银切面 */
+.eco-avatar-frame.is-frame_lunar_silver {
+  border: 2px solid #94a3b8;
+  background: linear-gradient(135deg, #f8fafc 0%, #94a3b8 50%, #e2e8f0 100%);
+  box-shadow: 0 0 0 1px #64748b;
+}
+.eco-avatar-frame.is-frame_lunar_silver .eco-af-tl { width: 6px; height: 6px; border-top: 2px solid #ffffff; border-left: 2px solid #ffffff; }
+.eco-avatar-frame.is-frame_lunar_silver .eco-af-br { width: 6px; height: 6px; border-bottom: 2px solid #475569; border-right: 2px solid #475569; }
+
+/* 39. 双轨纪念碑 · 极简黑金 */
+.eco-avatar-frame.is-frame_monolith_double {
+  border: 2px solid #111111;
+  background: #111111;
+  box-shadow: 0 0 0 1px #d4a13c, 0 0 0 2px #111111;
+}
+.eco-avatar-frame.is-frame_monolith_double .eco-af-tl,
+.eco-avatar-frame.is-frame_monolith_double .eco-af-br { width: 4px; height: 4px; background: #d4a13c; }
+
+/* 40. 赤陶窑变 · 暖砖双线 */
+.eco-avatar-frame.is-frame_terracotta_kiln {
+  border: 2px solid #9a3412;
+  background: #ea580c;
+  box-shadow: 0 0 0 1px var(--bg), 0 0 0 2px #c2410c;
+}
+
+/* 41. 钴蓝珐琅 · 瑞士蓝章 */
+.eco-avatar-frame.is-frame_cobalt_enamel {
+  border: 2px solid #1d4ed8;
+  background: #2563eb;
+  box-shadow: inset 0 0 0 1px #ffffff;
+}
+.eco-avatar-frame.is-frame_cobalt_enamel .eco-af-tl,
+.eco-avatar-frame.is-frame_cobalt_enamel .eco-af-tr,
+.eco-avatar-frame.is-frame_cobalt_enamel .eco-af-bl,
+.eco-avatar-frame.is-frame_cobalt_enamel .eco-af-br { width: 4px; height: 4px; background: #ffffff; }
+
+/* 42. 祖母绿库 · 深翠金角 */
+.eco-avatar-frame.is-frame_emerald_vault {
+  border: 2px solid #065f46;
+  background: linear-gradient(135deg, #047857, #064e3b);
+  box-shadow: 0 0 0 1px #064e3b;
+}
+.eco-avatar-frame.is-frame_emerald_vault .eco-af-tl,
+.eco-avatar-frame.is-frame_emerald_vault .eco-af-tr,
+.eco-avatar-frame.is-frame_emerald_vault .eco-af-bl,
+.eco-avatar-frame.is-frame_emerald_vault .eco-af-br { width: 6px; height: 6px; }
+.eco-avatar-frame.is-frame_emerald_vault .eco-af-tl { border-top: 2px solid #f59e0b; border-left: 2px solid #f59e0b; }
+.eco-avatar-frame.is-frame_emerald_vault .eco-af-tr { border-top: 2px solid #f59e0b; border-right: 2px solid #f59e0b; }
+.eco-avatar-frame.is-frame_emerald_vault .eco-af-bl { border-bottom: 2px solid #f59e0b; border-left: 2px solid #f59e0b; }
+.eco-avatar-frame.is-frame_emerald_vault .eco-af-br { border-bottom: 2px solid #f59e0b; border-right: 2px solid #f59e0b; }
+
+/* 43. 蔷薇晶石 · 柔金框线 */
+.eco-avatar-frame.is-frame_rose_quartz {
+  border: 2px solid #be185d;
+  background: linear-gradient(135deg, #fbcfe8 0%, #f472b6 50%, #db2777 100%);
+  box-shadow: 0 0 0 1px rgba(219, 39, 119, 0.45);
+}
+.eco-avatar-frame.is-frame_rose_quartz .eco-af-tl,
+.eco-avatar-frame.is-frame_rose_quartz .eco-af-br { width: 4px; height: 4px; background: #fdf2f8; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SERIES 6 · ARCADE, VAULT & GEEK (游艺、藏品与极客 · 7 款)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* 44. 像素游艺 · 8-Bit 方框 */
+.eco-avatar-frame.is-frame_pixel_arcade {
+  border: 2px solid #111827;
+  background: #f9fafb;
+  box-shadow: 2px 2px 0 #111827;
+}
+.eco-avatar-frame.is-frame_pixel_arcade .eco-af-tl { width: 5px; height: 5px; top: -2px; left: -2px; background: #ef4444; }
+.eco-avatar-frame.is-frame_pixel_arcade .eco-af-tr { width: 5px; height: 5px; top: -2px; right: -2px; background: #22c55e; }
+.eco-avatar-frame.is-frame_pixel_arcade .eco-af-bl { width: 5px; height: 5px; bottom: -2px; left: -2px; background: #3b82f6; }
+.eco-avatar-frame.is-frame_pixel_arcade .eco-af-br { width: 5px; height: 5px; bottom: -2px; right: -2px; background: #eab308; }
+
+/* 45. 密码方阵 · 破译红绿 */
+.eco-avatar-frame.is-frame_cipher_matrix {
+  border: 2px solid #18181b;
+  background: linear-gradient(135deg, #16a34a 0%, #18181b 50%, #ff4500 100%);
+}
+.eco-avatar-frame.is-frame_cipher_matrix .eco-af-tl { width: 5px; height: 5px; background: #22c55e; }
+.eco-avatar-frame.is-frame_cipher_matrix .eco-af-tr { width: 5px; height: 5px; background: #ff4500; }
+.eco-avatar-frame.is-frame_cipher_matrix .eco-af-bl { width: 5px; height: 5px; background: #ff4500; }
+.eco-avatar-frame.is-frame_cipher_matrix .eco-af-br { width: 5px; height: 5px; background: #22c55e; }
+
+/* 46. 金矿探针 · 雷达金点 (Animated) */
+.eco-avatar-frame.is-frame_mines_gold {
+  border: 2px solid #3f3f46;
+  background: linear-gradient(135deg, #27272a, #52525b);
+  box-shadow: 0 0 0 1px #eab308;
+}
+.eco-avatar-frame.is-frame_mines_gold .eco-af-tl,
+.eco-avatar-frame.is-frame_mines_gold .eco-af-tr,
+.eco-avatar-frame.is-frame_mines_gold .eco-af-bl,
+.eco-avatar-frame.is-frame_mines_gold .eco-af-br {
+  width: 5px; height: 5px; background: #facc15; box-shadow: 0 0 6px #facc15;
+}
+.eco-avatar-frame.is-frame_mines_gold .eco-af-tl,
+.eco-avatar-frame.is-frame_mines_gold .eco-af-br { animation: af-blink-a 1.2s ease-in-out infinite; }
+.eco-avatar-frame.is-frame_mines_gold .eco-af-tr,
+.eco-avatar-frame.is-frame_mines_gold .eco-af-bl { animation: af-blink-b 1.2s ease-in-out infinite; }
+
+/* 47. 双字母藏家 · SS 铭框 */
+.eco-avatar-frame.is-frame_domain_ss {
+  border: 2px solid #09090b;
+  background: #ff4500;
+  box-shadow: 0 0 0 1px #ff4500, 2px 2px 0 #09090b;
+}
+.eco-avatar-frame.is-frame_domain_ss .eco-af-tl,
+.eco-avatar-frame.is-frame_domain_ss .eco-af-br { width: 5px; height: 5px; background: #ffffff; border: 1px solid #09090b; }
+
+/* 48. 复古终端 · 琥珀荧屏 (Animated) */
+.eco-avatar-frame.is-frame_terminal_tty {
+  border: 2px solid #92400e;
+  background: repeating-linear-gradient(
+    0deg,
+    #451a03 0px,
+    #451a03 2px,
+    #f59e0b 2px,
+    #f59e0b 3px
+  );
+  animation: af-crt-glow 2s ease-in-out infinite;
+}
+.eco-avatar-frame.is-frame_terminal_tty .eco-af-tl,
+.eco-avatar-frame.is-frame_terminal_tty .eco-af-br { width: 5px; height: 5px; background: #fbbf24; }
+
+/* 49. 液态铬银 · 镜面流光 (Animated) */
+.eco-avatar-frame.is-frame_chrome_liquid {
+  padding: 3px;
+  background: conic-gradient(
+    from var(--af-angle),
+    #334155 0deg,
+    #e2e8f0 55deg,
+    #ffffff 88deg,
+    #475569 155deg,
+    #cbd5e1 225deg,
+    #ffffff 268deg,
+    #1e293b 320deg,
+    #334155 360deg
+  );
+  box-shadow: 0 0 0 1px #94a3b8;
+  animation: af-spin 2.8s linear infinite;
+}
+
+/* 50. 全谱流光 · 动态彩虹 (Animated) */
+.eco-avatar-frame.is-frame_rainbow_flux {
+  padding: 3px;
+  background: conic-gradient(
+    from var(--af-angle),
+    #ff4500 0deg,
+    #f59e0b 60deg,
+    #10b981 120deg,
+    #06b6d4 180deg,
+    #6366f1 240deg,
+    #ec4899 300deg,
+    #ff4500 360deg
+  );
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 0 10px rgba(99, 102, 241, 0.38);
+  animation: af-spin 3s linear infinite;
+}
+
+/* ── Compact Responsive Scaling (`is-sm` 26px-36px & `is-xs` 18px-24px) ─── */
+.eco-avatar-frame.is-sm .eco-af-tl,
+.eco-avatar-frame.is-sm .eco-af-tr,
+.eco-avatar-frame.is-sm .eco-af-bl,
+.eco-avatar-frame.is-sm .eco-af-br {
+  max-width: 5px;
+  max-height: 5px;
+}
+
+.eco-avatar-frame.is-xs .eco-af-tl,
+.eco-avatar-frame.is-xs .eco-af-tr,
+.eco-avatar-frame.is-xs .eco-af-bl,
+.eco-avatar-frame.is-xs .eco-af-br {
+  max-width: 3.5px;
+  max-height: 3.5px;
+  border-width: 1.5px;
+}
+
+.eco-avatar-frame.is-sm.is-frame_caliper { box-shadow: 1.5px 1.5px 0 var(--accent); }
+.eco-avatar-frame.is-xs.is-frame_caliper { box-shadow: 1px 1px 0 var(--accent); }
+.eco-avatar-frame.is-xs.is-frame_obsidian {
+  border-width: 1.5px;
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+
+/* ── Reduced Motion Accessibility Support ────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .eco-avatar-frame,
+  .eco-avatar-frame::after,
+  .eco-avatar-frame .eco-af-tl,
+  .eco-avatar-frame .eco-af-tr,
+  .eco-avatar-frame .eco-af-bl,
+  .eco-avatar-frame .eco-af-br {
+    animation: none !important;
+  }
+}

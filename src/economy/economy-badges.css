@@ -1,0 +1,525 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Shanse · Shared Economy Micro-Badges Stylesheet (Level Plate, Seal, Balance, Medals)
+   Extracted from economy.css so homepage & hover cards do not load the full 12k-line
+   Shanshi Market & Arcade stylesheet. Native semantic geometry tokens (0px Swiss / Rounded Minimal & Paper).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.eco-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Reusable Badges (Level Dual-Capsule Plate, Custom Seal, Balance Pill) ── */
+@keyframes eco-lv-sheen {
+  0% {
+    transform: translateX(-160%) skewX(-24deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.52;
+  }
+  44% {
+    transform: translateX(260%) skewX(-24deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(260%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+.eco-seal-badge,
+.eco-balance-pill {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 22px;
+  min-height: 22px;
+  padding: 0 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-badge);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  vertical-align: middle;
+  background: var(--bg-elevated);
+  color: var(--ink);
+}
+
+.eco-seal-badge.is-compact,
+.eco-balance-pill.is-compact {
+  height: 20px;
+  min-height: 20px;
+  padding: 0 6px;
+  font-size: 0.66rem;
+}
+
+/* Proposal A (Variant 1): Swiss Industrial Dual-Capsule Alloy Plate (30 Levels / 6 Realms) */
+.eco-level-badge {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: stretch;
+  height: 22px;
+  min-height: 22px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-badge);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+  vertical-align: middle;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--bg-elevated);
+  color: var(--ink);
+}
+
+.eco-level-badge.is-compact {
+  height: 20px;
+  min-height: 20px;
+  font-size: 10px;
+}
+
+.eco-level-code,
+.eco-level-badge-name {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  line-height: 1;
+}
+
+.eco-level-code {
+  gap: 3.5px;
+  padding: 0 6px;
+  background: color-mix(in srgb, var(--ink) 7%, var(--bg-elevated));
+  color: var(--ink-soft);
+}
+
+.eco-level-badge.has-title .eco-level-code {
+  border-right: 1px solid var(--line-strong);
+}
+
+.eco-level-badge-lv {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.eco-level-ico {
+  display: block;
+  flex-shrink: 0;
+}
+
+.eco-level-badge-name {
+  padding: 0 6px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.eco-level-badge.is-compact .eco-level-code,
+.eco-level-badge.is-compact .eco-level-badge-name {
+  padding: 0 5px;
+  gap: 3px;
+}
+
+.eco-level-gauge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.eco-level-gauge > i {
+  display: block;
+  height: 100%;
+  background: currentColor;
+  opacity: 0.66;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.eco-level-badge.eco-tone-ink .eco-level-gauge > i {
+  background: var(--accent);
+  opacity: 0.9;
+}
+
+.eco-level-badge.eco-tone-gold .eco-level-gauge > i {
+  background: var(--accent);
+  opacity: 0.88;
+}
+
+/* Realm 1 · 素石 (LV.1–5, stone) */
+.eco-level-badge.eco-tone-stone .eco-level-ico {
+  color: var(--muted);
+}
+
+/* Realm 2 · 拉丝精钛银 (LV.6–10, mist / legacy pine) */
+.eco-level-badge.eco-tone-mist,
+.eco-level-badge.eco-tone-pine {
+  border-color: #7d7e78;
+  background: #1a1b19;
+  color: #f0f0ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.eco-level-badge.eco-tone-mist .eco-level-code,
+.eco-level-badge.eco-tone-pine .eco-level-code {
+  background: linear-gradient(180deg, #4b4d49 0%, #2f312e 100%);
+  color: #ffffff;
+}
+
+.eco-level-badge.eco-tone-mist.has-title .eco-level-code,
+.eco-level-badge.eco-tone-pine.has-title .eco-level-code {
+  border-right-color: #7d7e78;
+}
+
+.eco-level-badge.eco-tone-mist .eco-level-ico,
+.eco-level-badge.eco-tone-pine .eco-level-ico {
+  color: #e2e3dc;
+}
+
+[data-theme='light'] .eco-level-badge.eco-tone-mist,
+[data-theme='light'] .eco-level-badge.eco-tone-pine {
+  border-color: #7e807a;
+  background: #f6f6f2;
+  color: #181917;
+  box-shadow: none;
+}
+
+[data-theme='light'] .eco-level-badge.eco-tone-mist .eco-level-code,
+[data-theme='light'] .eco-level-badge.eco-tone-pine .eco-level-code {
+  background: linear-gradient(180deg, #d8dad4 0%, #c0c3bc 100%);
+  color: #141513;
+}
+
+[data-theme='light'] .eco-level-badge.eco-tone-mist.has-title .eco-level-code,
+[data-theme='light'] .eco-level-badge.eco-tone-pine.has-title .eco-level-code {
+  border-right-color: #7e807a;
+}
+
+[data-theme='light'] .eco-level-badge.eco-tone-mist .eco-level-ico,
+[data-theme='light'] .eco-level-badge.eco-tone-pine .eco-level-ico {
+  color: #2f312d;
+}
+
+/* Realm 3 · 枪灰陨铁 × 朱砂中缝 (LV.11–15, ridge) */
+.eco-level-badge.eco-tone-ridge {
+  border-color: #6b6862;
+  background: #171615;
+  color: #f5f3ed;
+}
+
+.eco-level-badge.eco-tone-ridge .eco-level-code {
+  background: linear-gradient(180deg, #2d2b28 0%, #1c1b19 100%);
+  color: var(--accent-bright);
+}
+
+.eco-level-badge.eco-tone-ridge.has-title .eco-level-code {
+  border-right: 2px solid var(--accent);
+}
+
+.eco-level-badge.eco-tone-ridge .eco-level-ico {
+  color: var(--accent);
+}
+
+[data-theme='light'] .eco-level-badge.eco-tone-ridge {
+  border-color: #595752;
+  background: #f7f6f2;
+  color: #181715;
+}
+
+[data-theme='light'] .eco-level-badge.eco-tone-ridge .eco-level-code {
+  background: linear-gradient(180deg, #32302d 0%, #1f1e1c 100%);
+  color: var(--accent-bright);
+}
+
+[data-theme='light'] .eco-level-badge.eco-tone-ridge.has-title .eco-level-code {
+  border-right: 2px solid var(--accent);
+}
+
+[data-theme='light'] .eco-level-badge.eco-tone-ridge .eco-level-ico {
+  color: var(--accent);
+}
+
+/* Realm 4 · 锻造赤铜 (LV.16–20, summit) */
+.eco-level-badge.eco-tone-summit {
+  border-color: #8a5c2e;
+  background: #1b1611;
+  color: #f3dec4;
+}
+
+.eco-level-badge.eco-tone-summit .eco-level-code {
+  background: linear-gradient(180deg, #523417 0%, #38220d 100%);
+  color: #e6ac6b;
+}
+
+.eco-level-badge.eco-tone-summit.has-title .eco-level-code {
+  border-right-color: #8a5c2e;
+}
+
+[data-theme='light'] .eco-level-badge.eco-tone-summit {
+  border-color: #96612b;
+  background: #fcf6ee;
+  color: #3d220a;
+}
+
+[data-theme='light'] .eco-level-badge.eco-tone-summit .eco-level-code {
+  background: linear-gradient(180deg, #6b3f15 0%, #4d2c0d 100%);
+  color: #fce5c5;
+}
+
+[data-theme='light'] .eco-level-badge.eco-tone-summit.has-title .eco-level-code {
+  border-right-color: #4d2c0d;
+}
+
+/* Realm 5 · 玄墨孤印 (LV.21–25, ink) */
+.eco-level-badge.eco-tone-ink {
+  border-color: var(--line-strong);
+  background: var(--invert-bg);
+  color: var(--invert-ink);
+}
+
+.eco-level-badge.eco-tone-ink .eco-level-code {
+  background: var(--invert-ink);
+  color: var(--accent);
+}
+
+.eco-level-badge.eco-tone-ink.has-title .eco-level-code {
+  border-right-color: var(--line-strong);
+}
+
+[data-theme='light'] .eco-level-badge.eco-tone-ink {
+  border-color: var(--invert-bg);
+  background: var(--invert-bg);
+  color: var(--invert-ink);
+}
+
+[data-theme='light'] .eco-level-badge.eco-tone-ink .eco-level-code {
+  background: color-mix(in srgb, var(--invert-bg) 82%, var(--invert-ink));
+  color: var(--accent-bright);
+}
+
+[data-theme='light'] .eco-level-badge.eco-tone-ink.has-title .eco-level-code {
+  border-right-color: color-mix(in srgb, var(--invert-ink) 24%, transparent);
+}
+
+/* Realm 6a · 朱砂孤印 (LV.26–28, vermilion + metallic sheen) */
+.eco-level-badge.eco-tone-vermilion {
+  border-color: #ff4d00;
+  background: linear-gradient(135deg, #ff5812 0%, #e03d00 100%);
+  color: #101010;
+}
+
+.eco-level-badge.eco-tone-vermilion .eco-level-code {
+  background: #101010;
+  color: #ff5a14;
+}
+
+.eco-level-badge.eco-tone-vermilion.has-title .eco-level-code {
+  border-right-color: rgba(16, 16, 16, 0.5);
+}
+
+.eco-level-badge.eco-tone-vermilion::after {
+  content: '';
+  position: absolute;
+  inset: -2px auto -2px 0;
+  width: 34%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  pointer-events: none;
+  z-index: 2;
+  animation: eco-lv-sheen 4.4s ease-in-out infinite;
+}
+
+/* Realm 6b · 至臻 24K 鎏金山色 (LV.29–30, gold + warm gold sheen) */
+.eco-level-badge.eco-tone-gold {
+  border-color: #d8a735;
+  background: linear-gradient(135deg, #f3d27a 0%, #cfa032 52%, #e6bc55 100%);
+  color: #101010;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 224, 0.6);
+}
+
+.eco-level-badge.eco-tone-gold .eco-level-code {
+  background: linear-gradient(180deg, #1b1812 0%, #0e0d0a 100%);
+  color: #f4c95d;
+}
+
+.eco-level-badge.eco-tone-gold.has-title .eco-level-code {
+  border-right-color: #b5851f;
+}
+
+.eco-level-badge.eco-tone-gold.is-lv30 {
+  border-color: #f0c85e;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 224, 0.78);
+}
+
+.eco-level-badge.eco-tone-gold.is-lv30 .eco-level-ico {
+  color: var(--accent);
+}
+
+.eco-level-badge.eco-tone-gold::after {
+  content: '';
+  position: absolute;
+  inset: -2px auto -2px 0;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, rgba(255, 244, 196, 0.56), transparent);
+  pointer-events: none;
+  z-index: 2;
+  animation: eco-lv-sheen 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco-level-badge.eco-tone-vermilion::after,
+  .eco-level-badge.eco-tone-gold::after {
+    animation: none;
+    display: none;
+  }
+}
+
+.eco-seal-badge {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--bg);
+}
+
+.eco-seal-badge.eco-seal-ink {
+  border-color: var(--line-strong);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.eco-balance-pill {
+  border-color: var(--line-strong);
+  background: var(--surface);
+}
+
+.eco-balance-pill .eco-sym {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* ── Sculpted 3D Swiss Medallions (Inline Pills & Emblems) ── */
+.eco-medal-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border: none;
+  border-radius: var(--radius-avatar);
+  overflow: hidden;
+  background: transparent;
+  color: var(--ink);
+  flex-shrink: 0;
+  box-sizing: border-box;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), filter 180ms ease;
+}
+
+.eco-medal-emblem .eco-medal-svg {
+  display: block;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.24));
+}
+
+.eco-medal-emblem.is-tier-gold .eco-medal-svg {
+  filter: drop-shadow(0 4px 7px rgba(138, 86, 10, 0.34));
+}
+
+.eco-medal-emblem.is-tier-vermilion .eco-medal-svg {
+  filter: drop-shadow(0 4px 7px rgba(201, 44, 0, 0.3));
+}
+
+.eco-medal-emblem.is-locked {
+  opacity: 0.86;
+  filter: saturate(0.76) brightness(0.96);
+}
+
+.eco-medal-emblem.is-locked .eco-medal-svg {
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.2));
+}
+
+.eco-medals-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.eco-medal-pill {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 20px;
+  min-height: 20px;
+  min-width: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-badge);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+  vertical-align: middle;
+  cursor: help;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), filter 150ms ease;
+}
+
+.eco-medal-pill .eco-medal-svg,
+.eco-medal-pill > svg {
+  display: block;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.22));
+}
+
+.eco-medal-pill.is-tier-gold .eco-medal-svg {
+  filter: drop-shadow(0 1px 3px rgba(138, 86, 10, 0.35));
+}
+
+.eco-medal-pill.is-tier-vermilion .eco-medal-svg {
+  filter: drop-shadow(0 1px 3px rgba(201, 44, 0, 0.32));
+}
+
+.eco-medal-pill:hover {
+  transform: translateY(-1px) scale(1.14);
+}
+
+.eco-medal-pill.has-name {
+  padding: 0 2px;
+  gap: 5px;
+}
+
+.eco-medals-inline.is-sm .eco-medal-pill {
+  height: 22px;
+  min-height: 22px;
+  min-width: 22px;
+  padding: 0;
+}
+
+.eco-medals-inline.is-sm .eco-medal-pill.has-name {
+  padding: 0 2px;
+}
+
+.eco-medal-pill-name {
+  white-space: nowrap;
+}

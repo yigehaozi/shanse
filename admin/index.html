@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#101010" />
+    <style>html[data-skin-loading='1'] #root{visibility:hidden}</style>
+    <noscript><style>html[data-skin-loading='1'] #root{visibility:visible!important}</style></noscript>
+    <link rel="icon" media="(prefers-color-scheme: dark)" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2036%2036'%20fill='none'%3E%3Crect%20width='36'%20height='36'%20fill='%23101010'/%3E%3Cpath%20d='M5%2017.5L15%207.5H24.5L14.5%2017.5H5Z'%20fill='%23FCFCFA'/%3E%3Cpath%20d='M11.5%2028.5L21.5%2018.5H31L21%2028.5H11.5Z'%20fill='%23FCFCFA'/%3E%3Cpath%20d='M5%2028.5L11.5%2022V28.5H5Z'%20fill='%23FCFCFA'%20fill-opacity='0.34'/%3E%3Crect%20x='25.5'%20y='7.5'%20width='5.5'%20height='5.5'%20fill='%23FF4D00'/%3E%3C/svg%3E" />
+    <link rel="icon" media="(prefers-color-scheme: light)" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2036%2036'%20fill='none'%3E%3Crect%20width='36'%20height='36'%20fill='%23FCFCFA'/%3E%3Cpath%20d='M5%2017.5L15%207.5H24.5L14.5%2017.5H5Z'%20fill='%23101010'/%3E%3Cpath%20d='M11.5%2028.5L21.5%2018.5H31L21%2028.5H11.5Z'%20fill='%23101010'/%3E%3Cpath%20d='M5%2028.5L11.5%2022V28.5H5Z'%20fill='%23101010'%20fill-opacity='0.34'/%3E%3Crect%20x='25.5'%20y='7.5'%20width='5.5'%20height='5.5'%20fill='%23FF4D00'/%3E%3C/svg%3E" />
+    <script>
+      (function () {
+        var SKINS = { swiss: 1, minimal: 1, paper: 1 }
+        var BG = {
+          swiss: { light: '#FCFCFA', dark: '#101010' },
+          minimal: { light: '#F8F9FB', dark: '#0F1115' },
+          paper: { light: '#F6F1E7', dark: '#171411' }
+        }
+        var theme = 'dark'
+        var skin = 'swiss'
+        try {
+          var saved = localStorage.getItem('wwwss-theme')
+          var mode = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : 'auto'
+          theme = mode === 'auto'
+            ? (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+            : mode
+          var savedSkin = localStorage.getItem('wwwss-skin')
+          var cachedDef = localStorage.getItem('wwwss-default-skin')
+          skin = (savedSkin && SKINS[savedSkin]) ? savedSkin : ((cachedDef && SKINS[cachedDef]) ? cachedDef : 'swiss')
+        } catch (e) {
+          theme = 'dark'
+          skin = 'swiss'
+        }
+        document.documentElement.dataset.theme = theme
+        document.documentElement.dataset.skin = skin
+        var meta = document.querySelector('meta[name="theme-color"]')
+        if (meta) meta.setAttribute('content', (BG[skin] || BG.swiss)[theme])
+      })()
+    </script>
+    <link rel="preload" href="/fonts/harmonyos/sans-400-ascii.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/harmonyos/sans-700-ascii.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/harmonyos/sc-400-00.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/harmonyos/sc-700-00.woff2" as="font" type="font/woff2" crossorigin />
+    <link id="wwwss-font-sans" rel="stylesheet" href="/fonts/harmonyos/sans.css" />
+    <link id="wwwss-font-sc" rel="stylesheet" href="/fonts/harmonyos/sc.css" />
+    <title>控制台 · 山色</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/guestbook/admin-main.tsx"></script>
+  </body>
+</html>

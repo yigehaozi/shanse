@@ -1,0 +1,183 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Shanse · Swiss Industrial Pagination Bar
+   0px sharp geometry · Exact 34px equal height across every control & gap
+   100% responsive across 375px / 768px / 1440px · Zero horizontal overflow
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.sw-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.sw-pager-info {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--bg-elevated);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.sw-pager-controls {
+  display: inline-flex;
+  align-items: stretch;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.sw-pager-btn,
+.sw-pager-num,
+.sw-pager-gap {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  min-height: 34px;
+  margin-left: -1px;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.sw-pager-controls > :first-child {
+  margin-left: 0;
+  border-top-left-radius: var(--radius-control);
+  border-bottom-left-radius: var(--radius-control);
+}
+
+.sw-pager-controls > :last-child {
+  border-top-right-radius: var(--radius-control);
+  border-bottom-right-radius: var(--radius-control);
+}
+
+.sw-pager-btn {
+  gap: 5px;
+  padding: 0 11px;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.sw-pager-num {
+  min-width: 34px;
+  padding: 0 8px;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.sw-pager-gap {
+  width: 32px;
+  min-width: 32px;
+  padding: 0;
+  color: var(--muted);
+  background: var(--bg-elevated);
+  pointer-events: none;
+}
+
+.sw-pager-btn:hover:not(:disabled),
+.sw-pager-num:hover:not(.is-active) {
+  background: var(--bg-elevated);
+  border-color: var(--ink);
+  color: var(--ink);
+  z-index: 2;
+}
+
+.sw-pager-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.sw-pager-num.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+  z-index: 3;
+}
+
+/* Compact mobile layout (375px–600px): left info + right controls on one row, exact 30px equal height */
+@media (max-width: 600px) {
+  .sw-pager {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+
+  .sw-pager-info {
+    height: 30px;
+    min-height: 30px;
+    padding: 0 8px;
+    font-size: 0.68rem;
+    flex-shrink: 0;
+  }
+
+  .sw-pager-controls {
+    margin-left: auto;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .sw-pager-controls::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sw-pager-btn-label {
+    display: none;
+  }
+
+  .sw-pager-btn,
+  .sw-pager-num,
+  .sw-pager-gap {
+    height: 30px;
+    min-height: 30px;
+    font-size: 0.72rem;
+  }
+
+  .sw-pager-btn {
+    width: 28px;
+    padding: 0;
+  }
+
+  .sw-pager-num {
+    min-width: 26px;
+    padding: 0 5px;
+  }
+
+  .sw-pager-gap {
+    width: 22px;
+    min-width: 22px;
+  }
+}

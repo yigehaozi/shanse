@@ -1,0 +1,294 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Shanse · Self-Hosted PoW Human Verification Widget (Cap-inspired UX)
+   Natively consumes semantic color, radius & shadow tokens for all 6 skins:
+   swiss / minimal / paper × light / dark.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.sw-pow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 46px;
+  padding: 6px 10px;
+  box-sizing: border-box;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  overflow: hidden;
+  transition:
+    border-color 160ms var(--ease-expo),
+    background-color 160ms var(--ease-expo),
+    box-shadow 160ms var(--ease-expo);
+}
+
+.sw-pow.is-compact {
+  min-height: 40px;
+  padding: 4px 9px;
+}
+
+.sw-pow.is-idle:not(.is-disabled):hover,
+.sw-pow.is-error:not(.is-disabled):hover,
+.sw-pow.is-expired:not(.is-disabled):hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-sm-hard);
+}
+
+.sw-pow.is-solving {
+  border-color: var(--accent);
+  background: var(--surface-solid);
+}
+
+.sw-pow.is-verified {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.sw-pow.is-error,
+.sw-pow.is-expired,
+.sw-pow.is-highlight {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.sw-pow.is-disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.sw-pow-trigger {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 2px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sw-pow.is-verified .sw-pow-trigger {
+  cursor: default;
+}
+
+.sw-pow.is-solving .sw-pow-trigger {
+  cursor: wait;
+}
+
+.sw-pow-trigger:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+/* Left tactile checkbox / status glyph box */
+.sw-pow-box {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--bg);
+  color: var(--ink);
+  transition:
+    border-color 160ms var(--ease-expo),
+    background-color 160ms var(--ease-expo),
+    color 160ms var(--ease-expo);
+}
+
+.sw-pow.is-compact .sw-pow-box {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.sw-pow.is-idle:not(.is-disabled):hover .sw-pow-box {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.sw-pow.is-solving .sw-pow-box {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.sw-pow.is-verified .sw-pow-box {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.sw-pow.is-error .sw-pow-box,
+.sw-pow.is-expired .sw-pow-box,
+.sw-pow.is-highlight .sw-pow-box {
+  border-color: var(--danger);
+  background: var(--surface);
+  color: var(--danger);
+}
+
+/* Pure CSS geometric spinner (zero external icons/Unicode) */
+.sw-pow-spinner {
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+  border: 2px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: sw-pow-spin 640ms linear infinite;
+}
+
+:root[data-skin='swiss'] .sw-pow-spinner {
+  border-radius: 0px;
+}
+
+@keyframes sw-pow-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sw-pow-body {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sw-pow-label {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  word-break: break-word;
+}
+
+.sw-pow.is-compact .sw-pow-label {
+  font-size: 12.5px;
+}
+
+.sw-pow.is-error .sw-pow-label,
+.sw-pow.is-expired .sw-pow-label {
+  color: var(--danger);
+}
+
+/* Right quiet shield icon & optional re-verify button — strict equal 22×22px size */
+.sw-pow-aside {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sw-pow-retry-btn,
+.sw-pow-shield {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-badge);
+  background: var(--bg-elevated);
+  color: var(--muted);
+  line-height: 1;
+}
+
+.sw-pow-retry-btn {
+  cursor: pointer;
+  transition:
+    border-color 140ms var(--ease-expo),
+    color 140ms var(--ease-expo),
+    background-color 140ms var(--ease-expo);
+}
+
+.sw-pow-retry-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--surface);
+}
+
+.sw-pow-shield {
+  cursor: help;
+}
+
+.sw-pow.is-verified .sw-pow-shield {
+  border-color: var(--line-accent);
+  background: var(--surface);
+  color: var(--accent);
+}
+
+/* Concentric 2px bottom progress rail */
+.sw-pow-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+  transition: transform 180ms var(--ease-expo), opacity 220ms ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sw-pow.is-solving .sw-pow-progress {
+  opacity: 1;
+}
+
+.sw-pow.is-verified .sw-pow-progress {
+  opacity: 0.45;
+}
+
+/* Minimal & Paper theme border/shadow refinements (scoped to idle non-highlight so danger/accent states always win) */
+:root[data-skin='minimal'] .sw-pow.is-idle:not(.is-highlight),
+:root[data-skin='paper'] .sw-pow.is-idle:not(.is-highlight) {
+  border-color: var(--card-border);
+}
+
+:root[data-skin='minimal'] .sw-pow.is-idle:not(.is-disabled):not(.is-highlight):hover,
+:root[data-skin='paper'] .sw-pow.is-idle:not(.is-disabled):not(.is-highlight):hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-card);
+}
+
+.sw-pow-retry-btn:focus-visible,
+.sw-pow-shield:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (max-width: 420px) {
+  .sw-pow {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+
+  .sw-pow-trigger {
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sw-pow-spinner {
+    animation-duration: 1600ms;
+  }
+  .sw-pow-progress {
+    transition: none;
+  }
+}

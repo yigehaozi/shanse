@@ -1,0 +1,537 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Swiss Industrial Single-Viewport (100svh) Architectural Stage
+   Zero page scroll · Rigid 1px hairline structure · Asymmetric Earth camera
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@layer tokens, base, layout, components;
+
+@layer layout {
+  .sp-viewport {
+    position: relative;
+    width: 100vw;
+    height: 100svh;
+    overflow: hidden;
+    background: var(--bg);
+    isolation: isolate;
+  }
+
+  /* Subtle background Swiss architectural drafting lines & registration marks */
+  .sw-grid-backdrop {
+    position: fixed;
+    top: calc(var(--topbar-h) + var(--sat));
+    left: var(--rail-w);
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  @media (max-width: 767px) {
+    .sw-grid-backdrop {
+      left: 0;
+      bottom: calc(var(--mobile-bar-h) + var(--sab));
+    }
+  }
+
+  .sw-grid-v {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--line);
+    opacity: 0.42;
+  }
+
+  .sw-grid-v-1 { left: 33.333%; }
+  .sw-grid-v-2 { left: 66.666%; }
+
+  .sw-grid-h {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--line);
+    opacity: 0.36;
+  }
+
+  .sw-grid-h-1 { top: 50%; }
+
+  /* Hide background phantom guide lines when views provide their own full-bleed architectural grid */
+  .sp-viewport[data-mode='overview'] .sw-grid-v,
+  .sp-viewport[data-mode='overview'] .sw-grid-h,
+  .sp-viewport[data-mode='overview'] .sw-reg-mark,
+  .sp-viewport[data-mode='observatory'] .sw-grid-v,
+  .sp-viewport[data-mode='observatory'] .sw-grid-h,
+  .sp-viewport[data-mode='observatory'] .sw-reg-mark,
+  .sp-viewport[data-mode='collection'] .sw-grid-v,
+  .sp-viewport[data-mode='collection'] .sw-grid-h,
+  .sp-viewport[data-mode='collection'] .sw-reg-mark,
+  .sp-viewport[data-mode='guestbook'] .sw-grid-v,
+  .sp-viewport[data-mode='guestbook'] .sw-grid-h,
+  .sp-viewport[data-mode='guestbook'] .sw-reg-mark {
+    opacity: 0;
+    transition: opacity 280ms ease;
+  }
+
+  .sw-reg-mark {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1;
+    color: var(--faint);
+    opacity: 0.55;
+    user-select: none;
+  }
+
+  .sw-reg-tl { top: 12px; left: 14px; }
+  .sw-reg-tr { top: 12px; right: 14px; }
+  .sw-reg-bl { bottom: 12px; left: 14px; }
+  .sw-reg-br { bottom: 12px; right: 14px; }
+
+  /* ── Persistent 3D Earth Layer (asymmetric choreography inside main canvas) ── */
+  .sp-earth-layer {
+    position: fixed;
+    top: calc(var(--topbar-h) + var(--sat));
+    left: var(--rail-w);
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .sp-earth-camera {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(82vw, 476px, 56svh);
+    transition:
+      transform 820ms var(--ease-camera),
+      opacity 540ms var(--ease-expo);
+    will-change: transform, opacity;
+  }
+
+  /* 01 ORIGIN: Earth locked dead-center inside the right 55% orbital chamber */
+  .sp-viewport[data-mode='overview'] .sp-earth-camera {
+    transform: translate3d(calc(22.5vw - 14.4px), 0, 0) scale(1);
+    opacity: 1;
+  }
+
+  /* 02 TELEMETRY: Earth glides decisively to left half opposite hairline ledger */
+  .sp-viewport[data-mode='observatory'] .sp-earth-camera {
+    transform: translate3d(-23.5vw, 0, 0) scale(1);
+    opacity: 1;
+  }
+
+  /* 03 ARCHIVE: Earth recedes to whisper-subtle architectural silhouette */
+  .sp-viewport[data-mode='collection'] .sp-earth-camera {
+    transform: translate3d(-32vw, 24vh, 0) scale(0.68);
+    opacity: 0.06;
+  }
+
+  /* 04 LEDGER: Earth floats nearly imperceptible in distant top-right */
+  .sp-viewport[data-mode='guestbook'] .sp-earth-camera {
+    transform: translate3d(32vw, -24vh, 0) scale(0.64);
+    opacity: 0.05;
+  }
+
+  .sp-viewport[data-mode='overview'] .sp-earth-interactive,
+  .sp-viewport[data-mode='observatory'] .sp-earth-interactive {
+    pointer-events: auto;
+  }
+
+  .sp-viewport[data-mode='collection'] .sp-earth-interactive,
+  .sp-viewport[data-mode='guestbook'] .sp-earth-interactive {
+    pointer-events: none;
+  }
+
+  .sp-viewport[data-mode='collection'] .globe-hud-bar,
+  .sp-viewport[data-mode='guestbook'] .globe-hud-bar {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Tablet Landscape (1024px - 1180px): keep Earth safely clear of the split ledger rule */
+  @media (max-width: 1180px) and (min-width: 1024px) {
+    .sp-viewport[data-mode='overview'] .sp-earth-camera {
+      transform: translate3d(calc(22vw - 14px), 0, 0) scale(0.86);
+    }
+    .sp-viewport[data-mode='observatory'] .sp-earth-camera {
+      width: min(44vw, 390px, 56svh);
+      transform: translate3d(-24vw, 0, 0) scale(0.92);
+    }
+  }
+
+  /* Tablet Portrait (680px - 1023px): Top 42% dedicated interactive Earth stage above ledger */
+  @media (max-width: 1023px) and (min-width: 680px) {
+    .sp-earth-layer {
+      left: 0;
+      bottom: auto;
+      height: calc((100dvh - var(--topbar-h) - var(--sat)) * 0.42);
+      z-index: 6;
+      padding: 6px 16px;
+    }
+
+    .sp-earth-camera {
+      width: min(64vw, 340px, calc((100dvh - var(--topbar-h) - var(--sat)) * 0.34));
+    }
+
+    .sp-viewport[data-mode='observatory'] .sp-earth-camera {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 1;
+    }
+
+    .sp-viewport[data-mode='collection'] .sp-earth-camera,
+    .sp-viewport[data-mode='guestbook'] .sp-earth-camera {
+      opacity: 0;
+    }
+  }
+
+  /* Mobile (< 680px): Interactive Earth controlled via Observatory segmented switcher */
+  @media (max-width: 679px) {
+    .sp-earth-layer {
+      left: 0;
+      top: calc(var(--topbar-h) + var(--sat) + 112px);
+      bottom: calc(var(--mobile-bar-h) + var(--sab) + 48px);
+      z-index: 8;
+      padding: 8px 16px;
+    }
+
+    .sp-earth-camera {
+      width: min(76vw, 310px, calc(100dvh - var(--topbar-h) - var(--mobile-bar-h) - var(--sat) - var(--sab) - 208px));
+    }
+
+    .sp-viewport[data-mode='observatory'] .sp-earth-camera {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 1;
+    }
+
+    .sp-viewport[data-mode='observatory'][data-mobile-view='ledger'] .sp-earth-layer {
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .sp-viewport[data-mode='observatory'][data-mobile-view='ledger'] .sp-earth-interactive,
+    .sp-viewport[data-mode='observatory'][data-mobile-view='ledger'] .globe-hud-bar {
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .sp-viewport[data-mode='collection'] .sp-earth-camera,
+    .sp-viewport[data-mode='guestbook'] .sp-earth-camera {
+      opacity: 0;
+    }
+  }
+
+  /* ── Main Architectural Canvas (nested cleanly inside Top Bar & Left Rail) ── */
+  .sp-stage {
+    position: fixed;
+    top: calc(var(--topbar-h) + var(--sat));
+    left: var(--rail-w);
+    right: 0;
+    bottom: 0;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  @media (max-width: 767px) {
+    .sp-stage {
+      left: 0;
+      bottom: calc(var(--mobile-bar-h) + var(--sab));
+    }
+  }
+
+  .sp-panel {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    pointer-events: none;
+    visibility: hidden;
+    transition:
+      opacity 360ms var(--ease-expo),
+      transform 460ms var(--ease-expo),
+      visibility 0s linear 360ms;
+    will-change: opacity, transform;
+  }
+
+  .sp-panel.is-active {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+    transition:
+      opacity 420ms 60ms var(--ease-expo),
+      transform 500ms 40ms var(--ease-expo),
+      visibility 0s linear 0s;
+  }
+
+  .sp-panel.is-active .sp-interactive {
+    pointer-events: auto;
+  }
+
+  /* Utility Protocol crisp action buttons (#FF4D00 primary + ink flip on hover) */
+  .ps-btn-primary,
+  .ps-btn-glass {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0 16px;
+    border-radius: var(--radius-control);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .ps-btn-primary {
+    border: 1.5px solid var(--btn-solid-border);
+    background: var(--btn-solid-bg);
+    color: var(--btn-solid-ink);
+  }
+
+  .ps-btn-primary:hover:not(:disabled) {
+    background: var(--invert-bg);
+    border-color: var(--invert-bg);
+    color: var(--invert-ink);
+  }
+
+  .ps-btn-primary:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  .ps-btn-glass {
+    border: 1.5px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .ps-btn-glass:hover:not(:disabled) {
+    border-color: var(--invert-bg);
+    background: var(--invert-bg);
+    color: var(--invert-ink);
+  }
+
+  /* Utility Protocol Sharp Dialog with hard offset print shadow */
+  .ps-dialog {
+    margin: auto;
+    padding: 0;
+    border: 2px solid var(--border-frame);
+    border-radius: var(--radius-modal);
+    background: var(--panel-bg);
+    color: var(--ink);
+    box-shadow: var(--shadow-dialog);
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 200ms ease,
+      transform 240ms var(--ease-expo),
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
+  }
+
+  .ps-dialog[open] {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  @starting-style {
+    .ps-dialog[open] {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  .ps-dialog::backdrop {
+    background: rgba(8, 8, 9, 0.68);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0;
+    transition:
+      opacity 200ms ease,
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
+  }
+
+  .ps-dialog[open]::backdrop { opacity: 1; }
+
+  @starting-style {
+    .ps-dialog[open]::backdrop { opacity: 0; }
+  }
+
+  .ps-dialog-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: var(--muted);
+    font-size: 1.15rem;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+
+  @media (max-width: 679px) {
+    .ps-btn-primary,
+    .ps-btn-glass {
+      height: 32px;
+      min-height: 32px;
+      padding: 0 12px;
+      gap: 6px;
+      font-size: 0.7rem;
+    }
+
+    .ps-dialog-close {
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .ps-dialog-close {
+      width: 34px;
+      height: 34px;
+      font-size: 1.15rem;
+    }
+
+    .ps-btn-primary,
+    .ps-btn-glass {
+      min-height: 34px;
+    }
+  }
+
+  @media (pointer: coarse) and (max-width: 679px) {
+    .ps-dialog-close {
+      width: 32px;
+      height: 32px;
+    }
+
+    .ps-btn-primary,
+    .ps-btn-glass {
+      height: 32px;
+      min-height: 32px;
+    }
+  }
+
+  .ps-dialog-close:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .ps-chunk-fallback {
+    box-sizing: border-box;
+    width: min(520px, calc(100% - 32px));
+    margin: calc(var(--topbar-h, 54px) + var(--sat, 0px) + 40px) auto 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 32px 24px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+    text-align: center;
+    pointer-events: auto;
+  }
+
+  .ps-chunk-fallback.is-compact {
+    width: 100%;
+    min-height: 160px;
+    margin: 0 auto;
+    padding: 24px 20px;
+  }
+
+  .ps-chunk-fallback p { margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--ink-soft); }
+
+  /* Sharp high-contrast Swiss status strip in top-center gap */
+  .copy-toast {
+    position: fixed;
+    left: 50%;
+    top: calc(8px + var(--sat));
+    transform: translateX(-50%);
+    z-index: 95;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: min(86vw, 400px);
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--invert-bg);
+    background: var(--toast-bg);
+    color: var(--toast-ink);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    animation: toastDrop 200ms var(--ease-expo) both;
+  }
+
+  .copy-toast-error {
+    top: calc(var(--topbar-h) + var(--sat) + 8px);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px 16px;
+  }
+
+  .copy-toast-error p { margin: 0; }
+
+  .copy-toast-error input {
+    width: 100%;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--line-strong);
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  .copy-toast-error button {
+    align-self: flex-end;
+    min-height: 30px;
+    padding: 0 12px;
+    border-radius: var(--radius-control);
+    border: 1px solid currentColor;
+    background: transparent;
+    color: var(--toast-ink);
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sp-earth-camera,
+    .sp-panel { transition: none; }
+  }
+}
+
+@keyframes toastDrop {
+  from { opacity: 0; transform: translate(-50%, -8px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}

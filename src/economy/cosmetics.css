@@ -1,0 +1,1528 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Shanse · Site-Wide Identity Style Cosmetics & Multi-Color Thread Spotlights
+   - 36 Nickname Color, Gradient & Animated Shimmer Swatches (.eco-ns-*)
+   - 24 Digital Identity Pass / Hover Card / Topbar Card Themes (.eco-ct-*)
+   - 20 Custom Swiss Seal Ink & Material Finishes (.eco-seal-*)
+   - 12 Architectural Floor Ink Spines (.eco-floor-style.eco-fs-*)
+   - 4-Color Forum Thread Highlight Spotlights (.eco-thread-highlighted.is-hl-*)
+   Dual-polarity calibrated for all 6 appearances (swiss/minimal/paper × light/dark)
+   Native semantic geometry tokens (0px Swiss / Rounded Minimal & Paper) · Reduced-motion safe
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@keyframes eco-fs-flow {
+  0% {
+    background-position: 50% 0%;
+  }
+  50% {
+    background-position: 50% 100%;
+  }
+  100% {
+    background-position: 50% 0%;
+  }
+}
+
+@keyframes eco-seal-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 77, 0, 0);
+  }
+  50% {
+    box-shadow: 0 0 8px 0 rgba(255, 77, 0, 0.36);
+  }
+}
+
+@keyframes eco-ns-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes eco-ns-sheen {
+  0% {
+    background-position: 180% 50%;
+  }
+  42% {
+    background-position: -80% 50%;
+  }
+  100% {
+    background-position: -80% 50%;
+  }
+}
+
+@keyframes eco-ct-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-24deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.45;
+  }
+  48% {
+    transform: translateX(260%) skewX(-24deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(260%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes eco-ct-aurora {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes eco-ct-star-pulse {
+  0%,
+  100% {
+    opacity: 0.48;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+@keyframes eco-seal-sheen {
+  0% {
+    transform: translateX(-170%) skewX(-22deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.56;
+  }
+  46% {
+    transform: translateX(270%) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(270%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes eco-seal-holo {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   1. Nickname Colors, Gradients & Animated Shimmer (.eco-name-style)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.eco-name-style {
+  display: inline;
+  font-weight: 700;
+}
+
+.eco-name-style.is-gradient {
+  display: inline-block;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── A. Solid Swatches (12) · Light calibrated for crisp WCAG contrast ── */
+.eco-ns-name_vermilion { color: #c93200; }
+.eco-ns-name_cobalt { color: #1b44c2; }
+.eco-ns-name_celadon { color: #166a50; }
+.eco-ns-name_amber { color: #9c5308; }
+.eco-ns-name_plum { color: #a3184d; }
+.eco-ns-name_violet { color: #5b2fc2; }
+.eco-ns-name_cinnabar_ink { color: #9e1b1b; }
+.eco-ns-name_pine_ink { color: #14533e; }
+.eco-ns-name_terracotta { color: #a84220; }
+.eco-ns-name_glacier_blue { color: #096891; }
+.eco-ns-name_rose_copper { color: #a83c59; }
+.eco-ns-name_ochre_bronze { color: #7e5a16; }
+
+[data-theme='dark'] .eco-ns-name_vermilion { color: #ff6b35; }
+[data-theme='dark'] .eco-ns-name_cobalt { color: #74a2ff; }
+[data-theme='dark'] .eco-ns-name_celadon { color: #52d1a4; }
+[data-theme='dark'] .eco-ns-name_amber { color: #f4b252; }
+[data-theme='dark'] .eco-ns-name_plum { color: #ff6ba6; }
+[data-theme='dark'] .eco-ns-name_violet { color: #b48eff; }
+[data-theme='dark'] .eco-ns-name_cinnabar_ink { color: #ff6b6b; }
+[data-theme='dark'] .eco-ns-name_pine_ink { color: #4cd49b; }
+[data-theme='dark'] .eco-ns-name_terracotta { color: #f28c62; }
+[data-theme='dark'] .eco-ns-name_glacier_blue { color: #4bd2ff; }
+[data-theme='dark'] .eco-ns-name_rose_copper { color: #f58fa8; }
+[data-theme='dark'] .eco-ns-name_ochre_bronze { color: #e2bd6d; }
+
+/* ── B. Static Gradients (13) ── */
+.eco-ns-name_sunset_grad {
+  background-image: linear-gradient(96deg, #c92d00 0%, #c85c00 54%, #9c6a00 100%);
+}
+[data-theme='dark'] .eco-ns-name_sunset_grad {
+  background-image: linear-gradient(96deg, #ff5e2b 0%, #ff9933 54%, #ffd166 100%);
+}
+
+.eco-ns-name_mist_jade {
+  background-image: linear-gradient(96deg, #0d6e57 0%, #1a7a78 52%, #195645 100%);
+}
+[data-theme='dark'] .eco-ns-name_mist_jade {
+  background-image: linear-gradient(96deg, #4ae3b5 0%, #58d5e5 52%, #7bf1a8 100%);
+}
+
+.eco-ns-name_ocean_prism {
+  background-image: linear-gradient(96deg, #0b6e8c 0%, #1d4ed8 56%, #4c1d95 100%);
+}
+[data-theme='dark'] .eco-ns-name_ocean_prism {
+  background-image: linear-gradient(96deg, #38e8ff 0%, #60a5fa 55%, #a78bfa 100%);
+}
+
+.eco-ns-name_obsidian_gold {
+  background-image: linear-gradient(96deg, #3e2e0d 0%, #996c15 48%, #5e410b 100%);
+}
+[data-theme='dark'] .eco-ns-name_obsidian_gold {
+  background-image: linear-gradient(96deg, #f9e6a8 0%, #e4b441 50%, #fff2c6 100%);
+}
+
+.eco-ns-name_sakura_quartz {
+  background-image: linear-gradient(96deg, #b8235a 0%, #9f2c8d 54%, #5e35b1 100%);
+}
+[data-theme='dark'] .eco-ns-name_sakura_quartz {
+  background-image: linear-gradient(96deg, #ff7eb3 0%, #e082ff 54%, #a88bff 100%);
+}
+
+.eco-ns-name_dawn_mist {
+  background-image: linear-gradient(96deg, #0f747c 0%, #7d5b8c 52%, #c94e28 100%);
+}
+[data-theme='dark'] .eco-ns-name_dawn_mist {
+  background-image: linear-gradient(96deg, #5ce1e6 0%, #e5a5cf 52%, #ff9366 100%);
+}
+
+.eco-ns-name_ink_silver {
+  background-image: linear-gradient(96deg, #1b1e24 0%, #5a6475 50%, #242933 100%);
+}
+[data-theme='dark'] .eco-ns-name_ink_silver {
+  background-image: linear-gradient(96deg, #cbd5e1 0%, #ffffff 50%, #94a3b8 100%);
+}
+
+.eco-ns-name_emerald_gold {
+  background-image: linear-gradient(96deg, #0f6b4b 0%, #3d7d45 50%, #9c6e0e 100%);
+}
+[data-theme='dark'] .eco-ns-name_emerald_gold {
+  background-image: linear-gradient(96deg, #34d399 0%, #9be283 50%, #f7cf68 100%);
+}
+
+.eco-ns-name_cobalt_cyan {
+  background-image: linear-gradient(96deg, #1a3db8 0%, #0d6ebd 54%, #027f8c 100%);
+}
+[data-theme='dark'] .eco-ns-name_cobalt_cyan {
+  background-image: linear-gradient(96deg, #6b9bff 0%, #38bdf8 54%, #22e6ff 100%);
+}
+
+.eco-ns-name_crimson_obsidian {
+  background-image: linear-gradient(96deg, #9f1239 0%, #b91c1c 48%, #7c3f0c 100%);
+}
+[data-theme='dark'] .eco-ns-name_crimson_obsidian {
+  background-image: linear-gradient(96deg, #fb7185 0%, #f87171 48%, #f59e0b 100%);
+}
+
+.eco-ns-name_lavender_sky {
+  background-image: linear-gradient(96deg, #1d64a8 0%, #594bc7 54%, #8231a8 100%);
+}
+[data-theme='dark'] .eco-ns-name_lavender_sky {
+  background-image: linear-gradient(96deg, #7dd3fc 0%, #a5b4fc 54%, #d8b4fe 100%);
+}
+
+.eco-ns-name_bronze_patina {
+  background-image: linear-gradient(96deg, #186b5e 0%, #5c6a38 52%, #8c5a18 100%);
+}
+[data-theme='dark'] .eco-ns-name_bronze_patina {
+  background-image: linear-gradient(96deg, #5eead4 0%, #b8c982 52%, #e6b467 100%);
+}
+
+.eco-ns-name_amber_flame {
+  background-image: linear-gradient(96deg, #9a5a04 0%, #c24908 54%, #b3260b 100%);
+}
+[data-theme='dark'] .eco-ns-name_amber_flame {
+  background-image: linear-gradient(96deg, #fcd34d 0%, #fb923c 54%, #ff6542 100%);
+}
+
+/* ── C. Animated Kinetic Shimmer Swatches (11) ── */
+.eco-ns-name_aurora_flow {
+  background-image: linear-gradient(100deg, #0c785c, #0f7699, #4338ca, #0c785c);
+  background-size: 240% 100%;
+  animation: eco-ns-flow 5.6s ease-in-out infinite;
+}
+[data-theme='dark'] .eco-ns-name_aurora_flow {
+  background-image: linear-gradient(100deg, #34f5c5, #38bdf8, #a78bfa, #34f5c5);
+}
+
+.eco-ns-name_solar_gold {
+  background-image: linear-gradient(
+    108deg,
+    #825608 0%,
+    #a8710c 36%,
+    #f2cb63 50%,
+    #a8710c 64%,
+    #7a4f06 100%
+  );
+  background-size: 260% 100%;
+  animation: eco-ns-sheen 4.4s ease-in-out infinite;
+}
+[data-theme='dark'] .eco-ns-name_solar_gold {
+  background-image: linear-gradient(
+    108deg,
+    #d4a02c 0%,
+    #f3ca5b 36%,
+    #fff7d6 50%,
+    #f3ca5b 64%,
+    #c7921e 100%
+  );
+}
+
+.eco-ns-name_cyber_neon {
+  background-image: linear-gradient(100deg, #02739e, #5b21b6, #be185d, #02739e);
+  background-size: 240% 100%;
+  animation: eco-ns-flow 4.8s ease-in-out infinite;
+}
+[data-theme='dark'] .eco-ns-name_cyber_neon {
+  background-image: linear-gradient(100deg, #22e6ff, #a855f7, #f472b6, #22e6ff);
+  filter: drop-shadow(0 0 6px rgba(56, 224, 255, 0.28));
+}
+
+.eco-ns-name_vermilion_pulse {
+  background-image: linear-gradient(100deg, #b82500, #d95204, #b06f00, #b82500);
+  background-size: 240% 100%;
+  animation: eco-ns-flow 4.2s ease-in-out infinite;
+}
+[data-theme='dark'] .eco-ns-name_vermilion_pulse {
+  background-image: linear-gradient(100deg, #ff4d00, #ff8533, #ffd166, #ff4d00);
+}
+
+.eco-ns-name_rainbow_prism {
+  background-image: linear-gradient(
+    96deg,
+    #b92b27 0%,
+    #b85d00 18%,
+    #147a4c 36%,
+    #0c6f9c 54%,
+    #4c2db8 74%,
+    #a82068 90%,
+    #b92b27 100%
+  );
+  background-size: 260% 100%;
+  animation: eco-ns-flow 6.4s linear infinite;
+}
+[data-theme='dark'] .eco-ns-name_rainbow_prism {
+  background-image: linear-gradient(
+    96deg,
+    #ff6b6b 0%,
+    #ffb347 18%,
+    #4be39b 36%,
+    #47d1ff 54%,
+    #9f85ff 74%,
+    #ff78c8 90%,
+    #ff6b6b 100%
+  );
+}
+
+.eco-ns-name_liquid_chrome {
+  background-image: linear-gradient(108deg, #334155 0%, #64748b 36%, #e2e8f0 50%, #64748b 64%, #1e293b 100%);
+  background-size: 260% 100%;
+  animation: eco-ns-sheen 4.2s ease-in-out infinite;
+}
+[data-theme='dark'] .eco-ns-name_liquid_chrome {
+  background-image: linear-gradient(108deg, #94a3b8 0%, #cbd5e1 36%, #ffffff 50%, #cbd5e1 64%, #7c8ba1 100%);
+}
+
+.eco-ns-name_plasma_wave {
+  background-image: linear-gradient(100deg, #6d28d9, #be185d, #4338ca, #6d28d9);
+  background-size: 240% 100%;
+  animation: eco-ns-flow 4.6s ease-in-out infinite;
+}
+[data-theme='dark'] .eco-ns-name_plasma_wave {
+  background-image: linear-gradient(100deg, #c084fc, #f472b6, #818cf8, #c084fc);
+}
+
+.eco-ns-name_matrix_phosphor {
+  background-image: linear-gradient(100deg, #0d6e3f, #059669, #0c7a69, #0d6e3f);
+  background-size: 240% 100%;
+  animation: eco-ns-flow 4.4s ease-in-out infinite;
+}
+[data-theme='dark'] .eco-ns-name_matrix_phosphor {
+  background-image: linear-gradient(100deg, #22c55e, #4ade80, #2dd4bf, #22c55e);
+  filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.28));
+}
+
+.eco-ns-name_starlight_shimmer {
+  background-image: linear-gradient(108deg, #1e2a78 0%, #3730a3 38%, #c7d2fe 50%, #3730a3 62%, #1e1b4b 100%);
+  background-size: 260% 100%;
+  animation: eco-ns-sheen 4.8s ease-in-out infinite;
+}
+[data-theme='dark'] .eco-ns-name_starlight_shimmer {
+  background-image: linear-gradient(108deg, #6366f1 0%, #818cf8 38%, #ffffff 50%, #818cf8 62%, #4f46e5 100%);
+}
+
+.eco-ns-name_celadon_ripple {
+  background-image: linear-gradient(108deg, #135e4a 0%, #26876d 38%, #9be3cd 50%, #26876d 62%, #135e4a 100%);
+  background-size: 260% 100%;
+  animation: eco-ns-sheen 5.2s ease-in-out infinite;
+}
+[data-theme='dark'] .eco-ns-name_celadon_ripple {
+  background-image: linear-gradient(108deg, #34b587 0%, #5eead4 38%, #e6fff8 50%, #5eead4 62%, #34b587 100%);
+}
+
+.eco-ns-name_phoenix_ember {
+  background-image: linear-gradient(100deg, #9f1239, #d94600, #b45309, #9f1239);
+  background-size: 240% 100%;
+  animation: eco-ns-flow 4s ease-in-out infinite;
+}
+[data-theme='dark'] .eco-ns-name_phoenix_ember {
+  background-image: linear-gradient(100deg, #fb7185, #ff6b2b, #fbbf24, #fb7185);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   2. Digital Identity Pass, Hover Card, Topbar & Account Card Themes (.eco-ct-*)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.eco-card-theme {
+  position: relative;
+  --ct-bar: var(--accent);
+  --ct-strip-bg: var(--invert-bg);
+  --ct-strip-ink: var(--invert-ink);
+  --ct-strip-dot: var(--accent);
+  --ct-backdrop: none;
+  --ct-border-tint: var(--border-frame);
+}
+
+/* Surface 1: Digital Identity Pass (.up-pass) */
+.up-pass.eco-card-theme .up-pass-main {
+  background-image: var(--ct-backdrop);
+  overflow: hidden;
+}
+
+.up-pass.eco-card-theme .up-pass-main::before {
+  background: var(--ct-bar);
+  height: 4px;
+}
+
+/* Surface 2: Hover Card (.uc-popover) */
+.uc-popover.eco-card-theme .uc-head-strip {
+  background: var(--ct-strip-bg);
+  color: var(--ct-strip-ink);
+  position: relative;
+  overflow: hidden;
+}
+
+.uc-popover.eco-card-theme .uc-head-dot {
+  background: var(--ct-strip-dot);
+}
+
+.uc-popover.eco-card-theme .uc-body {
+  background-image: var(--ct-backdrop);
+}
+
+/* Surface 3: Topbar User Dropdown (.tuc-popover) */
+.tuc-popover.eco-card-theme .tuc-strip {
+  background: var(--ct-strip-bg);
+  color: var(--ct-strip-ink);
+  position: relative;
+  overflow: hidden;
+}
+
+.tuc-popover.eco-card-theme .tuc-strip-dot {
+  background: var(--ct-strip-dot);
+}
+
+.tuc-popover.eco-card-theme .tuc-body {
+  background-image: var(--ct-backdrop);
+}
+
+/* Surface 4: Account Center Sidebar Profile & Bag Loadout Preview */
+.acc-side-profile.eco-card-theme,
+.acc-live-pass.eco-card-theme,
+.eco-loadout-panel.eco-card-theme {
+  position: relative;
+  background-image: var(--ct-backdrop);
+  overflow: hidden;
+}
+
+.acc-side-profile.eco-card-theme::before,
+.acc-live-pass.eco-card-theme::before,
+.eco-loadout-panel.eco-card-theme::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: var(--ct-bar);
+  pointer-events: none;
+}
+
+/* Surface 5: Compact Live Preview Card (Shop / Bag / Admin) */
+.eco-ct-preview-card {
+  position: relative;
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.eco-ct-preview-strip {
+  position: relative;
+  height: 18px;
+  padding: 0 8px;
+  background: var(--ct-strip-bg);
+  color: var(--ct-strip-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  overflow: hidden;
+}
+
+.eco-ct-preview-strip-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.eco-ct-preview-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--ct-strip-dot);
+  flex-shrink: 0;
+}
+
+.eco-ct-preview-body {
+  position: relative;
+  padding: 10px 10px 9px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-image: var(--ct-backdrop);
+  min-height: 46px;
+  box-sizing: border-box;
+}
+
+.eco-ct-preview-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.eco-ct-preview-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eco-ct-preview-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Card Theme 1: Blueprint Grid (建筑蓝图 · 制图网格) ── */
+.eco-ct-card_blueprint {
+  --ct-bar: linear-gradient(90deg, #1d4ed8, #0284c7, #38bdf8);
+  --ct-strip-bg: #0f2547;
+  --ct-strip-ink: #e0f2fe;
+  --ct-strip-dot: #38bdf8;
+  --ct-backdrop:
+    linear-gradient(to right, rgba(29, 78, 216, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 78, 216, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 92% 12%, rgba(2, 132, 199, 0.14), transparent 52%);
+}
+.eco-ct-card_blueprint .up-pass-main,
+.eco-ct-card_blueprint .uc-body,
+.eco-ct-card_blueprint .tuc-body,
+.eco-ct-card_blueprint.acc-side-profile,
+.eco-ct-card_blueprint .eco-ct-preview-body {
+  background-size: 18px 18px, 18px 18px, 100% 100%;
+}
+[data-theme='dark'] .eco-ct-card_blueprint {
+  --ct-strip-bg: #102a52;
+  --ct-strip-ink: #bae6fd;
+  --ct-backdrop:
+    linear-gradient(to right, rgba(56, 189, 248, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.1) 1px, transparent 1px),
+    radial-gradient(circle at 92% 12%, rgba(56, 189, 248, 0.16), transparent 54%);
+}
+
+/* ── Card Theme 2: Ink Mountain (水墨远山 · 宣纸叠嶂) ── */
+.eco-ct-card_ink_mountain {
+  --ct-bar: linear-gradient(90deg, #334155, #64748b, #94a3b8);
+  --ct-strip-bg: #262a2d;
+  --ct-strip-ink: #f1f5f9;
+  --ct-strip-dot: #94a3b8;
+  --ct-backdrop:
+    linear-gradient(166deg, transparent 54%, rgba(51, 65, 85, 0.08) 54.5%, rgba(51, 65, 85, 0.04) 100%),
+    linear-gradient(196deg, transparent 60%, rgba(15, 23, 42, 0.09) 60.5%, rgba(15, 23, 42, 0.03) 100%),
+    radial-gradient(circle at 86% 18%, rgba(100, 116, 139, 0.14), transparent 50%);
+}
+[data-theme='dark'] .eco-ct-card_ink_mountain {
+  --ct-strip-bg: #1f2428;
+  --ct-strip-ink: #e2e8f0;
+  --ct-strip-dot: #cbd5e1;
+  --ct-backdrop:
+    linear-gradient(166deg, transparent 54%, rgba(148, 163, 184, 0.11) 54.5%, rgba(148, 163, 184, 0.03) 100%),
+    linear-gradient(196deg, transparent 60%, rgba(203, 213, 225, 0.08) 60.5%, rgba(203, 213, 225, 0.02) 100%),
+    radial-gradient(circle at 86% 18%, rgba(148, 163, 184, 0.14), transparent 52%);
+}
+
+/* ── Card Theme 3: Celadon Glaze (青瓷冰裂 · 宋韵雅釉) ── */
+.eco-ct-card_celadon_glaze {
+  --ct-bar: linear-gradient(90deg, #1b6b56, #3fa68a, #79c9b2);
+  --ct-strip-bg: #19453a;
+  --ct-strip-ink: #e6f7f1;
+  --ct-strip-dot: #6ee7b7;
+  --ct-backdrop:
+    radial-gradient(circle at 88% 16%, rgba(45, 160, 128, 0.16), transparent 55%),
+    linear-gradient(135deg, rgba(45, 160, 128, 0.06) 0%, transparent 60%);
+}
+[data-theme='dark'] .eco-ct-card_celadon_glaze {
+  --ct-strip-bg: #133930;
+  --ct-strip-ink: #d1fae5;
+  --ct-backdrop:
+    radial-gradient(circle at 88% 16%, rgba(82, 209, 164, 0.16), transparent 56%),
+    linear-gradient(135deg, rgba(82, 209, 164, 0.07) 0%, transparent 62%);
+}
+
+/* ── Card Theme 4: Cinnabar Bullion (朱漆鎏金 · 馆藏铭牌) ── */
+.eco-ct-card_cinnabar_gold {
+  --ct-bar: linear-gradient(90deg, #b82400, #ff4d00, #d4a12a);
+  --ct-strip-bg: linear-gradient(90deg, #3c1108, #5b1a0a);
+  --ct-strip-ink: #fde8c8;
+  --ct-strip-dot: #f4c95d;
+  --ct-backdrop:
+    radial-gradient(circle at 92% 14%, rgba(212, 161, 42, 0.14), transparent 48%),
+    linear-gradient(135deg, rgba(201, 44, 0, 0.07) 0%, transparent 56%);
+}
+[data-theme='dark'] .eco-ct-card_cinnabar_gold {
+  --ct-strip-bg: linear-gradient(90deg, #4b1509, #6e200d);
+  --ct-strip-ink: #fef0d5;
+  --ct-backdrop:
+    radial-gradient(circle at 92% 14%, rgba(244, 201, 93, 0.16), transparent 50%),
+    linear-gradient(135deg, rgba(255, 77, 0, 0.1) 0%, transparent 58%);
+}
+
+/* ── Card Theme 5: Obsidian Bullion (黑曜金砖 · 尊耀黑金 · Animated) ── */
+.eco-ct-card_obsidian_bullion {
+  --ct-bar: linear-gradient(90deg, #9a6b12, #f4c95d, #b8841c, #f4c95d);
+  --ct-strip-bg: linear-gradient(100deg, #12110e, #241f14, #14120e);
+  --ct-strip-ink: #f6d57a;
+  --ct-strip-dot: #f4c95d;
+  --ct-backdrop:
+    repeating-linear-gradient(-45deg, rgba(212, 161, 42, 0.045) 0 1px, transparent 1px 10px),
+    radial-gradient(circle at 90% 10%, rgba(212, 161, 42, 0.15), transparent 52%);
+}
+[data-theme='dark'] .eco-ct-card_obsidian_bullion {
+  --ct-backdrop:
+    repeating-linear-gradient(-45deg, rgba(244, 201, 93, 0.065) 0 1px, transparent 1px 10px),
+    radial-gradient(circle at 90% 10%, rgba(244, 201, 93, 0.17), transparent 52%);
+}
+
+.eco-ct-card_obsidian_bullion .uc-head-strip::after,
+.eco-ct-card_obsidian_bullion .tuc-strip::after,
+.eco-ct-card_obsidian_bullion .eco-ct-preview-strip::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 34%;
+  background: linear-gradient(90deg, transparent, rgba(255, 240, 184, 0.42), transparent);
+  pointer-events: none;
+  animation: eco-ct-sweep 4.6s ease-in-out infinite;
+}
+
+/* ── Card Theme 6: Cyber Matrix (赛博矩阵 · 脉冲扫描 · Animated) ── */
+.eco-ct-card_cyber_grid {
+  --ct-bar: linear-gradient(90deg, #06b6d4, #6366f1, #ec4899, #06b6d4);
+  --ct-strip-bg: linear-gradient(90deg, #091a2a, #171636);
+  --ct-strip-ink: #67e8f9;
+  --ct-strip-dot: #22d3ee;
+  --ct-backdrop:
+    radial-gradient(rgba(6, 182, 212, 0.18) 1px, transparent 1px),
+    radial-gradient(circle at 90% 12%, rgba(99, 102, 241, 0.14), transparent 54%);
+}
+.eco-ct-card_cyber_grid .up-pass-main,
+.eco-ct-card_cyber_grid .uc-body,
+.eco-ct-card_cyber_grid .tuc-body,
+.eco-ct-card_cyber_grid.acc-side-profile,
+.eco-ct-card_cyber_grid .eco-ct-preview-body {
+  background-size: 14px 14px, 100% 100%;
+}
+.eco-ct-card_cyber_grid .up-pass-main::before,
+.eco-ct-card_cyber_grid.acc-side-profile::before {
+  background-size: 220% 100%;
+  animation: eco-ct-aurora 4.8s linear infinite;
+}
+.eco-ct-card_cyber_grid .uc-head-strip::after,
+.eco-ct-card_cyber_grid .tuc-strip::after,
+.eco-ct-card_cyber_grid .eco-ct-preview-strip::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 28%;
+  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.45), transparent);
+  pointer-events: none;
+  animation: eco-ct-sweep 3.8s ease-in-out infinite;
+}
+
+/* ── Card Theme 7: Midnight Starfield (子夜星图 · 天文星轨 · Animated) ── */
+.eco-ct-card_starfield {
+  --ct-bar: linear-gradient(90deg, #312e81, #6366f1, #a5b4fc, #312e81);
+  --ct-strip-bg: linear-gradient(96deg, #0d132b, #1d234d);
+  --ct-strip-ink: #e0e7ff;
+  --ct-strip-dot: #c7d2fe;
+  --ct-backdrop:
+    radial-gradient(circle at 86% 24%, transparent 24px, rgba(99, 102, 241, 0.12) 25px, transparent 26px),
+    radial-gradient(circle at 86% 24%, transparent 52px, rgba(99, 102, 241, 0.08) 53px, transparent 54px),
+    radial-gradient(circle at 86% 24%, rgba(99, 102, 241, 0.14), transparent 56%);
+}
+[data-theme='dark'] .eco-ct-card_starfield {
+  --ct-backdrop:
+    radial-gradient(circle at 86% 24%, transparent 24px, rgba(165, 180, 252, 0.14) 25px, transparent 26px),
+    radial-gradient(circle at 86% 24%, transparent 52px, rgba(165, 180, 252, 0.09) 53px, transparent 54px),
+    radial-gradient(circle at 86% 24%, rgba(129, 140, 248, 0.18), transparent 56%);
+}
+.eco-ct-card_starfield .uc-head-dot,
+.eco-ct-card_starfield .tuc-strip-dot,
+.eco-ct-card_starfield .eco-ct-preview-dot {
+  animation: eco-ct-star-pulse 2.6s ease-in-out infinite;
+}
+
+/* ── Card Theme 8: Aurora Veil (极光幕帘 · 柔光流彩 · Animated) ── */
+.eco-ct-card_aurora_veil {
+  --ct-bar: linear-gradient(90deg, #10b981, #06b6d4, #6366f1, #10b981);
+  --ct-strip-bg: linear-gradient(96deg, #0c2c2c, #112a45, #231e4d, #0c2c2c);
+  --ct-strip-ink: #d5fff4;
+  --ct-strip-dot: #34d399;
+  --ct-backdrop:
+    radial-gradient(ellipse at 18% 0%, rgba(16, 185, 129, 0.14), transparent 55%),
+    radial-gradient(ellipse at 88% 4%, rgba(99, 102, 241, 0.14), transparent 56%);
+}
+.eco-ct-card_aurora_veil .uc-head-strip,
+.eco-ct-card_aurora_veil .tuc-strip,
+.eco-ct-card_aurora_veil .eco-ct-preview-strip,
+.eco-ct-card_aurora_veil .up-pass-main::before,
+.eco-ct-card_aurora_veil.acc-side-profile::before {
+  background-size: 240% 100%;
+  animation: eco-ct-aurora 7s ease-in-out infinite;
+}
+
+/* ── Card Theme 9: Swiss Drafting (瑞士制图 · 坐标纸) ── */
+.eco-ct-card_swiss_grid {
+  --ct-bar: linear-gradient(90deg, #c93200, #ff4d00);
+  --ct-strip-bg: #141412;
+  --ct-strip-ink: #f8f6f0;
+  --ct-strip-dot: #ff4d00;
+  --ct-backdrop:
+    linear-gradient(to right, rgba(255, 77, 0, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 77, 0, 0.08) 1px, transparent 1px);
+}
+.eco-ct-card_swiss_grid .up-pass-main,
+.eco-ct-card_swiss_grid .uc-body,
+.eco-ct-card_swiss_grid .tuc-body,
+.eco-ct-card_swiss_grid.acc-side-profile,
+.eco-ct-card_swiss_grid .eco-ct-preview-body {
+  background-size: 16px 16px, 16px 16px;
+}
+
+/* ── Card Theme 10: Bauhaus Tri-Tone (包豪斯 · 三原几何) ── */
+.eco-ct-card_bauhaus_blocks {
+  --ct-bar: linear-gradient(90deg, #d9381e 0% 34%, #e6b800 34% 67%, #1d4ed8 67% 100%);
+  --ct-strip-bg: #151515;
+  --ct-strip-ink: #fafaf8;
+  --ct-strip-dot: #e6b800;
+  --ct-backdrop:
+    linear-gradient(135deg, rgba(217, 56, 30, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 92% 18%, rgba(29, 78, 216, 0.12), transparent 46%);
+}
+
+/* ── Card Theme 11: Terracotta Kiln (赤陶暖窑 · 陶土双线) ── */
+.eco-ct-card_terracotta_warm {
+  --ct-bar: linear-gradient(90deg, #9a3412, #c25128, #e08e5a);
+  --ct-strip-bg: #3e1d12;
+  --ct-strip-ink: #fde8dc;
+  --ct-strip-dot: #f29d6b;
+  --ct-backdrop:
+    radial-gradient(circle at 90% 14%, rgba(194, 81, 40, 0.16), transparent 52%),
+    linear-gradient(135deg, rgba(224, 142, 90, 0.08) 0%, transparent 60%);
+}
+
+/* ── Card Theme 12: Bamboo Scroll (竹简清韵 · 素笺竹影) ── */
+.eco-ct-card_bamboo_scroll {
+  --ct-bar: linear-gradient(90deg, #1b5e3a, #2f855a, #68b88c);
+  --ct-strip-bg: #163626;
+  --ct-strip-ink: #e2f6ea;
+  --ct-strip-dot: #6ee7a8;
+  --ct-backdrop:
+    repeating-linear-gradient(90deg, rgba(47, 133, 90, 0.06) 0 1px, transparent 1px 12px),
+    radial-gradient(circle at 88% 12%, rgba(47, 133, 90, 0.12), transparent 52%);
+}
+
+/* ── Card Theme 13: Rose Quartz (蔷薇晶石 · 柔雾玫金) ── */
+.eco-ct-card_rose_quartz {
+  --ct-bar: linear-gradient(90deg, #a83c59, #d9778b, #f2b5c4);
+  --ct-strip-bg: linear-gradient(90deg, #3c1824, #572536);
+  --ct-strip-ink: #ffe4ec;
+  --ct-strip-dot: #f9a8c0;
+  --ct-backdrop:
+    radial-gradient(circle at 88% 12%, rgba(217, 119, 139, 0.16), transparent 52%),
+    linear-gradient(135deg, rgba(217, 119, 139, 0.07) 0%, transparent 56%);
+}
+
+/* ── Card Theme 14: Emerald Vault (祖母绿库 · 馆藏深翠) ── */
+.eco-ct-card_emerald_vault {
+  --ct-bar: linear-gradient(90deg, #064e3b, #059669, #d4a12a);
+  --ct-strip-bg: linear-gradient(90deg, #082d23, #0f4234);
+  --ct-strip-ink: #e4fbe9;
+  --ct-strip-dot: #f4c95d;
+  --ct-backdrop:
+    radial-gradient(circle at 92% 14%, rgba(212, 161, 42, 0.14), transparent 46%),
+    linear-gradient(135deg, rgba(5, 150, 105, 0.09) 0%, transparent 58%);
+}
+
+/* ── Card Theme 15: Monolith Slate (黑曜碑石 · 极简碳银) ── */
+.eco-ct-card_monolith_slate {
+  --ct-bar: linear-gradient(90deg, #334155, #94a3b8, #475569);
+  --ct-strip-bg: linear-gradient(90deg, #111419, #242b35);
+  --ct-strip-ink: #e2e8f0;
+  --ct-strip-dot: #cbd5e1;
+  --ct-backdrop:
+    repeating-linear-gradient(135deg, rgba(100, 116, 139, 0.06) 0 1px, transparent 1px 11px),
+    radial-gradient(circle at 90% 10%, rgba(148, 163, 184, 0.14), transparent 50%);
+}
+
+/* ── Card Theme 16: Winter Plum (踏雪寻梅 · 绯红素雪) ── */
+.eco-ct-card_winter_plum {
+  --ct-bar: linear-gradient(90deg, #9f1239, #e11d48, #fda4af);
+  --ct-strip-bg: linear-gradient(90deg, #3d0d1d, #5e152c);
+  --ct-strip-ink: #ffe4eb;
+  --ct-strip-dot: #fb7185;
+  --ct-backdrop:
+    radial-gradient(circle at 90% 16%, rgba(225, 29, 72, 0.13), transparent 48%),
+    radial-gradient(circle at 12% 90%, rgba(251, 113, 133, 0.08), transparent 48%);
+}
+
+/* ── Card Theme 17: Alpine Horizon (暮色天际 · 霞光漫卷 · Animated) ── */
+.eco-ct-card_sunset_horizon {
+  --ct-bar: linear-gradient(90deg, #dc2626, #f97316, #facc15, #dc2626);
+  --ct-strip-bg: linear-gradient(96deg, #3b110d, #6b2410, #7c400a, #3b110d);
+  --ct-strip-ink: #fff1db;
+  --ct-strip-dot: #fbbf24;
+  --ct-backdrop:
+    radial-gradient(ellipse at 20% 0%, rgba(249, 115, 22, 0.14), transparent 56%),
+    radial-gradient(ellipse at 88% 8%, rgba(250, 204, 21, 0.12), transparent 52%);
+}
+.eco-ct-card_sunset_horizon .uc-head-strip,
+.eco-ct-card_sunset_horizon .tuc-strip,
+.eco-ct-card_sunset_horizon .eco-ct-preview-strip,
+.eco-ct-card_sunset_horizon .up-pass-main::before,
+.eco-ct-card_sunset_horizon.acc-side-profile::before {
+  background-size: 240% 100%;
+  animation: eco-ct-aurora 6.4s ease-in-out infinite;
+}
+
+/* ── Card Theme 18: Liquid Mercury (液态水银 · 镜面扫影 · Animated) ── */
+.eco-ct-card_liquid_mercury {
+  --ct-bar: linear-gradient(90deg, #475569, #e2e8f0, #64748b, #e2e8f0);
+  --ct-strip-bg: linear-gradient(96deg, #181c22, #323a46, #181c22);
+  --ct-strip-ink: #f1f5f9;
+  --ct-strip-dot: #e2e8f0;
+  --ct-backdrop:
+    linear-gradient(125deg, rgba(148, 163, 184, 0.12) 0%, transparent 52%),
+    radial-gradient(circle at 86% 12%, rgba(203, 213, 225, 0.16), transparent 48%);
+}
+.eco-ct-card_liquid_mercury .uc-head-strip::after,
+.eco-ct-card_liquid_mercury .tuc-strip::after,
+.eco-ct-card_liquid_mercury .eco-ct-preview-strip::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 34%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+  pointer-events: none;
+  animation: eco-ct-sweep 4s ease-in-out infinite;
+}
+
+/* ── Card Theme 19: Radar Telemetry (精密雷达 · 绿波扫描 · Animated) ── */
+.eco-ct-card_radar_ops {
+  --ct-bar: linear-gradient(90deg, #047857, #10b981, #34d399, #047857);
+  --ct-strip-bg: #072219;
+  --ct-strip-ink: #a7f3d0;
+  --ct-strip-dot: #34d399;
+  --ct-backdrop:
+    linear-gradient(to right, rgba(16, 185, 129, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.14), transparent 50%);
+}
+.eco-ct-card_radar_ops .up-pass-main,
+.eco-ct-card_radar_ops .uc-body,
+.eco-ct-card_radar_ops .tuc-body,
+.eco-ct-card_radar_ops.acc-side-profile,
+.eco-ct-card_radar_ops .eco-ct-preview-body {
+  background-size: 16px 16px, 16px 16px, 100% 100%;
+}
+.eco-ct-card_radar_ops .uc-head-strip::after,
+.eco-ct-card_radar_ops .tuc-strip::after,
+.eco-ct-card_radar_ops .eco-ct-preview-strip::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 26%;
+  background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.48), transparent);
+  pointer-events: none;
+  animation: eco-ct-sweep 3.4s ease-in-out infinite;
+}
+
+/* ── Card Theme 20: Solar Corona (日冕耀斑 · 炽阳流金 · Animated) ── */
+.eco-ct-card_solar_corona {
+  --ct-bar: linear-gradient(90deg, #b45309, #f59e0b, #fef08a, #ea580c, #b45309);
+  --ct-strip-bg: linear-gradient(96deg, #2b1605, #542a08, #2b1605);
+  --ct-strip-ink: #fef08a;
+  --ct-strip-dot: #fbbf24;
+  --ct-backdrop:
+    radial-gradient(circle at 90% 10%, rgba(245, 158, 11, 0.18), transparent 50%),
+    linear-gradient(135deg, rgba(234, 88, 12, 0.08) 0%, transparent 56%);
+}
+.eco-ct-card_solar_corona .up-pass-main::before,
+.eco-ct-card_solar_corona.acc-side-profile::before,
+.eco-ct-card_solar_corona .uc-head-strip,
+.eco-ct-card_solar_corona .tuc-strip,
+.eco-ct-card_solar_corona .eco-ct-preview-strip {
+  background-size: 240% 100%;
+  animation: eco-ct-aurora 5.4s ease-in-out infinite;
+}
+
+/* ── Card Theme 21: Hologram Foil (全息箔膜 · 虹彩折射 · Animated) ── */
+.eco-ct-card_holo_foil {
+  --ct-bar: linear-gradient(90deg, #06b6d4, #6366f1, #ec4899, #f59e0b, #06b6d4);
+  --ct-strip-bg: linear-gradient(100deg, #162238, #281f47, #391c3d, #162238);
+  --ct-strip-ink: #eef2ff;
+  --ct-strip-dot: #67e8f9;
+  --ct-backdrop:
+    linear-gradient(125deg, rgba(6, 182, 212, 0.09) 0%, rgba(99, 102, 241, 0.08) 46%, rgba(236, 72, 153, 0.08) 100%);
+}
+.eco-ct-card_holo_foil .uc-head-strip,
+.eco-ct-card_holo_foil .tuc-strip,
+.eco-ct-card_holo_foil .eco-ct-preview-strip,
+.eco-ct-card_holo_foil .up-pass-main::before,
+.eco-ct-card_holo_foil.acc-side-profile::before {
+  background-size: 260% 100%;
+  animation: eco-ct-aurora 6.2s linear infinite;
+}
+
+/* ── Card Theme 22: Glacier Frost (冰川寒霜 · 晶棱微闪 · Animated) ── */
+.eco-ct-card_frost_aurora {
+  --ct-bar: linear-gradient(90deg, #0284c7, #38bdf8, #bae6fd, #0284c7);
+  --ct-strip-bg: linear-gradient(96deg, #0b2438, #123a57);
+  --ct-strip-ink: #e0f2fe;
+  --ct-strip-dot: #7dd3fc;
+  --ct-backdrop:
+    repeating-linear-gradient(60deg, rgba(56, 189, 248, 0.06) 0 1px, transparent 1px 14px),
+    radial-gradient(circle at 88% 14%, rgba(56, 189, 248, 0.16), transparent 52%);
+}
+.eco-ct-card_frost_aurora .uc-head-strip::after,
+.eco-ct-card_frost_aurora .tuc-strip::after,
+.eco-ct-card_frost_aurora .eco-ct-preview-strip::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 30%;
+  background: linear-gradient(90deg, transparent, rgba(186, 230, 253, 0.45), transparent);
+  pointer-events: none;
+  animation: eco-ct-sweep 4.4s ease-in-out infinite;
+}
+
+/* ── Card Theme 23: Sakura Drift (绯樱流雾 · 霞紫轻涌 · Animated) ── */
+.eco-ct-card_sakura_drift {
+  --ct-bar: linear-gradient(90deg, #db2777, #ec4899, #a855f7, #db2777);
+  --ct-strip-bg: linear-gradient(96deg, #3b132b, #381948, #4b1838, #3b132b);
+  --ct-strip-ink: #fce7f3;
+  --ct-strip-dot: #f9a8d4;
+  --ct-backdrop:
+    radial-gradient(ellipse at 18% 0%, rgba(236, 72, 153, 0.13), transparent 55%),
+    radial-gradient(ellipse at 88% 8%, rgba(168, 85, 247, 0.13), transparent 54%);
+}
+.eco-ct-card_sakura_drift .uc-head-strip,
+.eco-ct-card_sakura_drift .tuc-strip,
+.eco-ct-card_sakura_drift .eco-ct-preview-strip,
+.eco-ct-card_sakura_drift .up-pass-main::before,
+.eco-ct-card_sakura_drift.acc-side-profile::before {
+  background-size: 240% 100%;
+  animation: eco-ct-aurora 6.8s ease-in-out infinite;
+}
+
+/* ── Card Theme 24: Amber Terminal (复古终端 · 琥珀荧屏 · Animated) ── */
+.eco-ct-card_retro_crt {
+  --ct-bar: linear-gradient(90deg, #92400e, #f59e0b, #fbbf24);
+  --ct-strip-bg: #1c1305;
+  --ct-strip-ink: #fcd34d;
+  --ct-strip-dot: #f59e0b;
+  --ct-backdrop:
+    repeating-linear-gradient(to bottom, rgba(245, 158, 11, 0.065) 0 1px, transparent 1px 4px),
+    radial-gradient(circle at 88% 14%, rgba(245, 158, 11, 0.14), transparent 52%);
+}
+.eco-ct-card_retro_crt .uc-head-dot,
+.eco-ct-card_retro_crt .tuc-strip-dot,
+.eco-ct-card_retro_crt .eco-ct-preview-dot {
+  animation: eco-ct-star-pulse 1.8s steps(2, end) infinite;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   3. Custom Swiss Seal Ink & Material Finishes (.eco-seal-badge.eco-seal-*)
+   Exact 22px / 20px height preserved (box-sizing: border-box, 1px border)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.eco-seal-badge.eco-seal-seal_cinnabar {
+  border-color: #c92c00;
+  background: color-mix(in srgb, #e03600 10%, var(--bg));
+  color: #b82500;
+}
+[data-theme='dark'] .eco-seal-badge.eco-seal-seal_cinnabar {
+  border-color: #ff6133;
+  background: color-mix(in srgb, #ff4d00 16%, var(--bg));
+  color: #ff825c;
+}
+
+.eco-seal-badge.eco-seal-seal_ink_reverse {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.eco-seal-badge.eco-seal-seal_cobalt {
+  border-color: #2149c4;
+  background: color-mix(in srgb, #2149c4 10%, var(--bg));
+  color: #1a3db0;
+}
+[data-theme='dark'] .eco-seal-badge.eco-seal-seal_cobalt {
+  border-color: #6b9bff;
+  background: color-mix(in srgb, #3b6ef5 18%, var(--bg));
+  color: #93b8ff;
+}
+
+.eco-seal-badge.eco-seal-seal_jade {
+  border-color: #1b7459;
+  background: color-mix(in srgb, #1b7459 11%, var(--bg));
+  color: #145e47;
+}
+[data-theme='dark'] .eco-seal-badge.eco-seal-seal_jade {
+  border-color: #4cc99c;
+  background: color-mix(in srgb, #34b587 18%, var(--bg));
+  color: #7ee3bd;
+}
+
+.eco-seal-badge.eco-seal-seal_obsidian_gold {
+  border-color: #c8972c;
+  background: #171512;
+  color: #f3ca5e;
+}
+
+.eco-seal-badge.eco-seal-seal_gilded_sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-color: #c8972c;
+  background: linear-gradient(135deg, #f3d27a 0%, #cfa032 54%, #e8c15d 100%);
+  color: #17130a;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 224, 0.54);
+}
+
+.eco-seal-badge.eco-seal-seal_gilded_sheen::after {
+  content: '';
+  position: absolute;
+  inset: -2px auto -2px 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 250, 224, 0.64), transparent);
+  pointer-events: none;
+  animation: eco-seal-sheen 3.8s ease-in-out infinite;
+}
+
+.eco-seal-badge.eco-seal-seal_holo_prism {
+  position: relative;
+  border-color: transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(100deg, #06b6d4, #6366f1, #ec4899, #f59e0b, #06b6d4) border-box;
+  background-size: 100% 100%, 240% 100%;
+  color: #4c2db8;
+  animation: eco-seal-holo 5.4s linear infinite;
+}
+[data-theme='dark'] .eco-seal-badge.eco-seal-seal_holo_prism {
+  color: #c4b5fd;
+}
+
+.eco-seal-badge.eco-seal-seal_pine_ink {
+  border-color: #2f4f45;
+  background: color-mix(in srgb, #2f4f45 10%, var(--bg));
+  color: #1f3c33;
+}
+[data-theme='dark'] .eco-seal-badge.eco-seal-seal_pine_ink {
+  border-color: #6ea894;
+  background: color-mix(in srgb, #457c6a 18%, var(--bg));
+  color: #a8d9c8;
+}
+
+.eco-seal-badge.eco-seal-seal_amber_wax {
+  border-color: #b45309;
+  background: color-mix(in srgb, #d97706 12%, var(--bg));
+  color: #92400e;
+}
+[data-theme='dark'] .eco-seal-badge.eco-seal-seal_amber_wax {
+  border-color: #f59e0b;
+  background: color-mix(in srgb, #d97706 20%, var(--bg));
+  color: #fcd34d;
+}
+
+.eco-seal-badge.eco-seal-seal_plum_crimson {
+  border-color: #9f1239;
+  background: color-mix(in srgb, #be123c 10%, var(--bg));
+  color: #881337;
+}
+[data-theme='dark'] .eco-seal-badge.eco-seal-seal_plum_crimson {
+  border-color: #fb7185;
+  background: color-mix(in srgb, #e11d48 18%, var(--bg));
+  color: #fda4af;
+}
+
+.eco-seal-badge.eco-seal-seal_violet_enamel {
+  border-color: #5b2fc2;
+  background: color-mix(in srgb, #6d28d9 10%, var(--bg));
+  color: #4c1d95;
+}
+[data-theme='dark'] .eco-seal-badge.eco-seal-seal_violet_enamel {
+  border-color: #a78bfa;
+  background: color-mix(in srgb, #7c3aed 18%, var(--bg));
+  color: #ddd6fe;
+}
+
+.eco-seal-badge.eco-seal-seal_silver_etched {
+  border-color: #64748b;
+  background: linear-gradient(135deg, #f1f5f9 0%, #dbe2eb 54%, #edf2f7 100%);
+  color: #1e293b;
+}
+[data-theme='dark'] .eco-seal-badge.eco-seal-seal_silver_etched {
+  border-color: #94a3b8;
+  background: linear-gradient(135deg, #2a323e 0%, #3d4859 54%, #252c37 100%);
+  color: #f1f5f9;
+}
+
+.eco-seal-badge.eco-seal-seal_bronze_patina {
+  border-color: #8c6228;
+  background: #17362e;
+  color: #e6c278;
+}
+
+.eco-seal-badge.eco-seal-seal_terracotta {
+  border-color: #b54522;
+  background: color-mix(in srgb, #c25128 12%, var(--bg));
+  color: #9a3412;
+}
+[data-theme='dark'] .eco-seal-badge.eco-seal-seal_terracotta {
+  border-color: #f28c62;
+  background: color-mix(in srgb, #c25128 20%, var(--bg));
+  color: #fdba98;
+}
+
+.eco-seal-badge.eco-seal-seal_rose_gold {
+  border-color: #be6b7e;
+  background: linear-gradient(135deg, #fce8ee 0%, #f3ccd6 54%, #fbe4eb 100%);
+  color: #7d253d;
+}
+[data-theme='dark'] .eco-seal-badge.eco-seal-seal_rose_gold {
+  border-color: #e596a8;
+  background: linear-gradient(135deg, #3c1c26 0%, #522836 54%, #351822 100%);
+  color: #ffd5e0;
+}
+
+.eco-seal-badge.eco-seal-seal_aurora_rim {
+  position: relative;
+  border-color: transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(100deg, #10b981, #06b6d4, #6366f1, #10b981) border-box;
+  background-size: 100% 100%, 240% 100%;
+  color: #0e6b58;
+  animation: eco-seal-holo 5s ease-in-out infinite;
+}
+[data-theme='dark'] .eco-seal-badge.eco-seal-seal_aurora_rim {
+  color: #6ee7b7;
+}
+
+.eco-seal-badge.eco-seal-seal_vermilion_pulse {
+  border-color: #dc2f02;
+  background: color-mix(in srgb, #ff4d00 13%, var(--bg));
+  color: #c22800;
+  animation: eco-seal-pulse 2.8s ease-in-out infinite;
+}
+[data-theme='dark'] .eco-seal-badge.eco-seal-seal_vermilion_pulse {
+  border-color: #ff6b35;
+  background: color-mix(in srgb, #ff4d00 20%, var(--bg));
+  color: #ff946b;
+}
+
+.eco-seal-badge.eco-seal-seal_cyber_cyan {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-color: #22d3ee;
+  background: #091a2a;
+  color: #67e8f9;
+}
+.eco-seal-badge.eco-seal-seal_cyber_cyan::after {
+  content: '';
+  position: absolute;
+  inset: -2px auto -2px 0;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, rgba(103, 232, 249, 0.5), transparent);
+  pointer-events: none;
+  animation: eco-seal-sheen 3.6s ease-in-out infinite;
+}
+
+.eco-seal-badge.eco-seal-seal_obsidian_sweep {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-color: #d4a12a;
+  background: linear-gradient(135deg, #14120e 0%, #242018 55%, #12100d 100%);
+  color: #f6d57a;
+}
+.eco-seal-badge.eco-seal-seal_obsidian_sweep::after {
+  content: '';
+  position: absolute;
+  inset: -2px auto -2px 0;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, rgba(246, 213, 122, 0.46), transparent);
+  pointer-events: none;
+  animation: eco-seal-sheen 4s ease-in-out infinite;
+}
+
+.eco-seal-badge.eco-seal-seal_starlight_indigo {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-color: #818cf8;
+  background: linear-gradient(135deg, #111638 0%, #232a63 55%, #111638 100%);
+  color: #e0e7ff;
+}
+.eco-seal-badge.eco-seal-seal_starlight_indigo::after {
+  content: '';
+  position: absolute;
+  inset: -2px auto -2px 0;
+  width: 36%;
+  background: linear-gradient(90deg, transparent, rgba(224, 231, 255, 0.44), transparent);
+  pointer-events: none;
+  animation: eco-seal-sheen 4.4s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   4. Architectural Floor Ink Spines (.eco-floor-style.eco-fs-*)
+   Restrained 3px editorial left spine on forum threads, replies, blog comments & guestbook.
+   Swiss: flush 0px architectural spine. Minimal/Paper: inset bookmark spine (zero corner beveling).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.eco-floor-style {
+  position: relative;
+  --fs-bg: var(--accent);
+  --fs-inset: 0px;
+  --fs-radius: 0px;
+}
+
+:root[data-skin='minimal'] .eco-floor-style,
+:root[data-skin='paper'] .eco-floor-style {
+  --fs-inset: calc(var(--radius-card) + 1px);
+  --fs-radius: 0 3px 3px 0;
+}
+
+.eco-floor-style::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: var(--fs-inset);
+  bottom: var(--fs-inset);
+  width: 3px;
+  border-radius: var(--fs-radius);
+  background: var(--fs-bg);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Do not double-stack spine when a thread is already spotlight-highlighted */
+.eco-thread-highlighted.eco-floor-style::after {
+  display: none;
+}
+
+/* Compact live preview card for Shop / Bag / Admin */
+.eco-fs-preview-card {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  padding: 9px 11px 9px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 54px;
+  text-align: left;
+  --fs-inset: 0px;
+  --fs-radius: 0px;
+}
+
+:root[data-skin='minimal'] .eco-fs-preview-card,
+:root[data-skin='paper'] .eco-fs-preview-card {
+  --fs-inset: 7px;
+  --fs-radius: 0 3px 3px 0;
+}
+
+.eco-fs-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.eco-fs-preview-author {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eco-fs-preview-floor {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.eco-fs-preview-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.eco-fs-preview-line {
+  display: block;
+  height: 4px;
+  border-radius: var(--radius-xs);
+  background: color-mix(in srgb, var(--line-strong) 75%, transparent);
+}
+
+.eco-fs-preview-line.is-long {
+  width: 82%;
+}
+
+.eco-fs-preview-line.is-short {
+  width: 54%;
+  opacity: 0.72;
+}
+
+/* ── 6 Static Floor Ink Spines ── */
+.eco-fs-floor_vermilion_rail {
+  --fs-bg: linear-gradient(180deg, #ff4d00 0%, #c93200 100%);
+}
+.eco-fs-floor_cobalt_draft {
+  --fs-bg: linear-gradient(180deg, #2563eb 0%, #1b44c2 100%);
+}
+[data-theme='dark'] .eco-fs-floor_cobalt_draft {
+  --fs-bg: linear-gradient(180deg, #60a5fa 0%, #3b82f6 100%);
+}
+.eco-fs-floor_celadon_ink {
+  --fs-bg: linear-gradient(180deg, #2fa07c 0%, #166a50 100%);
+}
+[data-theme='dark'] .eco-fs-floor_celadon_ink {
+  --fs-bg: linear-gradient(180deg, #52d1a4 0%, #2fa07c 100%);
+}
+.eco-fs-floor_obsidian_gold {
+  --fs-bg: linear-gradient(180deg, #1b1915 0%, #d4a12a 52%, #1b1915 100%);
+}
+[data-theme='dark'] .eco-fs-floor_obsidian_gold {
+  --fs-bg: linear-gradient(180deg, #524834 0%, #f4c95d 52%, #524834 100%);
+}
+.eco-fs-floor_terracotta {
+  --fs-bg: linear-gradient(180deg, #c25128 0%, #d97706 100%);
+}
+.eco-fs-floor_plum_mist {
+  --fs-bg: linear-gradient(180deg, #be185d 0%, #6d28d9 100%);
+}
+[data-theme='dark'] .eco-fs-floor_plum_mist {
+  --fs-bg: linear-gradient(180deg, #f472b6 0%, #a78bfa 100%);
+}
+
+/* ── 6 Animated Floor Ink Spines ── */
+.eco-fs-floor_aurora_ribbon::after {
+  background: linear-gradient(180deg, #10b981, #06b6d4, #6366f1, #10b981);
+  background-size: 100% 240%;
+  animation: eco-fs-flow 5.2s ease-in-out infinite;
+}
+.eco-fs-floor_solar_sheen::after {
+  background: linear-gradient(180deg, #9a6b12, #f4c95d, #fff3c4, #c9921e, #9a6b12);
+  background-size: 100% 260%;
+  animation: eco-fs-flow 4.2s ease-in-out infinite;
+}
+.eco-fs-floor_cyber_scan::after {
+  background: linear-gradient(180deg, #06b6d4, #6366f1, #ec4899, #06b6d4);
+  background-size: 100% 240%;
+  animation: eco-fs-flow 4.4s ease-in-out infinite;
+}
+.eco-fs-floor_vermilion_wave::after {
+  background: linear-gradient(180deg, #ff4d00, #ff9933, #dc2626, #ff4d00);
+  background-size: 100% 240%;
+  animation: eco-fs-flow 4s ease-in-out infinite;
+}
+.eco-fs-floor_starlight_beam::after {
+  background: linear-gradient(180deg, #1e2a78, #6366f1, #e0e7ff, #312e81, #1e2a78);
+  background-size: 100% 260%;
+  animation: eco-fs-flow 5s ease-in-out infinite;
+}
+.eco-fs-floor_prism_flux::after {
+  background: linear-gradient(180deg, #ef4444, #f59e0b, #10b981, #06b6d4, #6366f1, #ec4899, #ef4444);
+  background-size: 100% 280%;
+  animation: eco-fs-flow 6s linear infinite;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   5. Multi-Color Forum Thread Spotlights (.eco-thread-highlighted.is-hl-*)
+   Extends classic Vermilion highlight with Emerald (48h), 24K Gold (72h) & Aurora (72h)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.eco-thread-highlighted.is-hl-emerald {
+  border-color: color-mix(in srgb, #10b981 52%, var(--line-strong)) !important;
+  border-left: var(--border-accent-w, 3px) solid #10b981 !important;
+  background: color-mix(in srgb, #10b981 5.5%, var(--surface)) !important;
+}
+.cr-topic-row.eco-thread-highlighted.is-hl-emerald:hover {
+  border-color: #10b981 !important;
+  background: color-mix(in srgb, #10b981 9%, var(--bg-elevated)) !important;
+}
+.eco-corner-stamp.is-hl-emerald {
+  border-left-color: #0d8f66;
+  border-bottom-color: #0d8f66;
+  background: #0d8f66;
+  color: #ffffff;
+}
+[data-theme='dark'] .eco-corner-stamp.is-hl-emerald {
+  background: #2dd4a2;
+  border-left-color: #2dd4a2;
+  border-bottom-color: #2dd4a2;
+  color: #08251c;
+}
+
+.eco-thread-highlighted.is-hl-gold {
+  border-color: color-mix(in srgb, #d4a12a 58%, var(--line-strong)) !important;
+  border-left: var(--border-accent-w, 3px) solid #d4a12a !important;
+  background: color-mix(in srgb, #d4a12a 6.5%, var(--surface)) !important;
+}
+.cr-topic-row.eco-thread-highlighted.is-hl-gold:hover {
+  border-color: #d4a12a !important;
+  background: color-mix(in srgb, #d4a12a 10%, var(--bg-elevated)) !important;
+}
+.eco-corner-stamp.is-hl-gold {
+  border-left-color: #b8841c;
+  border-bottom-color: #b8841c;
+  background: linear-gradient(110deg, #d4a12a 0%, #f3ca5b 50%, #c89420 100%);
+  background-size: 220% 100%;
+  color: #171206;
+  animation: eco-seal-holo 4.8s ease-in-out infinite;
+}
+
+.eco-thread-highlighted.is-hl-aurora {
+  border-color: color-mix(in srgb, #6366f1 50%, var(--line-strong)) !important;
+  border-left: var(--border-accent-w, 3px) solid #06b6d4 !important;
+  background:
+    linear-gradient(120deg, rgba(16, 185, 129, 0.055), rgba(6, 182, 212, 0.045), rgba(99, 102, 241, 0.055)),
+    var(--surface) !important;
+}
+.cr-topic-row.eco-thread-highlighted.is-hl-aurora:hover {
+  border-color: #6366f1 !important;
+  background:
+    linear-gradient(120deg, rgba(16, 185, 129, 0.09), rgba(6, 182, 212, 0.075), rgba(99, 102, 241, 0.09)),
+    var(--bg-elevated) !important;
+}
+.eco-corner-stamp.is-hl-aurora {
+  border-left-color: #4f46e5;
+  border-bottom-color: #4f46e5;
+  background: linear-gradient(100deg, #0d9488, #0284c7, #4f46e5, #0d9488);
+  background-size: 240% 100%;
+  color: #ffffff;
+  animation: eco-seal-holo 5.4s linear infinite;
+}
+
+:root[data-skin='minimal'] .eco-thread-highlighted.is-hl-emerald,
+:root[data-skin='paper'] .eco-thread-highlighted.is-hl-emerald {
+  border-left: 1px solid color-mix(in srgb, #10b981 56%, var(--card-border)) !important;
+  border-color: color-mix(in srgb, #10b981 56%, var(--card-border)) !important;
+}
+:root[data-skin='minimal'] .eco-thread-highlighted.is-hl-gold,
+:root[data-skin='paper'] .eco-thread-highlighted.is-hl-gold {
+  border-left: 1px solid color-mix(in srgb, #d4a12a 60%, var(--card-border)) !important;
+  border-color: color-mix(in srgb, #d4a12a 60%, var(--card-border)) !important;
+}
+:root[data-skin='minimal'] .eco-thread-highlighted.is-hl-aurora,
+:root[data-skin='paper'] .eco-thread-highlighted.is-hl-aurora {
+  border-left: 1px solid color-mix(in srgb, #6366f1 54%, var(--card-border)) !important;
+  border-color: color-mix(in srgb, #6366f1 54%, var(--card-border)) !important;
+}
+
+/* ── Reduced Motion Safety ── */
+@media (prefers-reduced-motion: reduce) {
+  .eco-name-style,
+  .eco-card-theme .uc-head-strip,
+  .eco-card-theme .tuc-strip,
+  .eco-card-theme .eco-ct-preview-strip,
+  .eco-card-theme .uc-head-strip::after,
+  .eco-card-theme .tuc-strip::after,
+  .eco-card-theme .eco-ct-preview-strip::after,
+  .eco-card-theme .up-pass-main::before,
+  .eco-card-theme.acc-side-profile::before,
+  .eco-card-theme .uc-head-dot,
+  .eco-card-theme .tuc-strip-dot,
+  .eco-card-theme .eco-ct-preview-dot,
+  .eco-seal-badge,
+  .eco-seal-badge::after,
+  .eco-floor-style::after,
+  .eco-corner-stamp {
+    animation: none !important;
+  }
+}
